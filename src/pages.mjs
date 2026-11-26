@@ -52,6 +52,10 @@ function header(base, active) {
             <option value="gu" lang="gu">ગુજરાતી</option>
           </select>
         </label>
+        <button class="theme-toggle" type="button" aria-pressed="false" ${aria(['Dark mode', 'डार्क मोड', 'ડાર્ક મોડ'])} hidden>
+          <span class="theme-moon" aria-hidden="true">&#9790;</span>
+          <span class="theme-sun" aria-hidden="true">&#9728;&#65038;</span>
+        </button>
       </div>
     </div>
   </div>
@@ -112,6 +116,7 @@ export function layout({ title, description, active, body, base = './', preload 
   <meta name="description" content="${escape(description)}">
   <meta name="theme-color" content="#12392a">
   <link rel="icon" href="${base}${logoImage}" type="image/png" sizes="192x192">
+  <script src="${base}assets/theme.js"></script>
   <link rel="stylesheet" href="${base}assets/styles.css">
   ${preload ? `<link rel="preload" as="image" href="${base}${fieldImage}">` : ''}
   <script src="${base}assets/site.js" defer></script>
