@@ -1,4 +1,4 @@
-import { brandName, categories, categoryUrl, contactUrl, crops, email, office, productUrl } from './catalog.mjs';
+import { brandName, businessAddress, categories, categoryUrl, contactUrl, crops, email, productUrl } from './catalog.mjs';
 
 const home = ['Home', 'होम', 'હોમ'];
 const about = ['About Us', 'हमारे बारे में', 'અમારા વિશે'];
@@ -8,6 +8,7 @@ const contact = ['Contact', 'संपर्क', 'સંપર્ક'];
 const enquiry = ['Make an enquiry', 'पूछताछ करें', 'પૂછપરછ કરો'];
 const allProducts = ['Explore products', 'उत्पाद देखें', 'ઉત્પાદનો જુઓ'];
 const catalogLabel = ['Catalog preview', 'उत्पाद सूची का पूर्वावलोकन', 'ઉત્પાદન સૂચિનું પૂર્વાવલોકન'];
+const location = ['Paddhari, Gujarat, India', 'पडधरी, गुजरात, भारत', 'પડધરી, ગુજરાત, ભારત'];
 const fieldImage = 'assets/field.jpg';
 const seedlingImage = 'assets/seedling.jpg';
 
@@ -41,7 +42,7 @@ function header(base, active) {
     <div class="wrap utility-inner">
       <a href="mailto:${email}">${icon('mail')}<span>${email}</span></a>
       <div class="utility-end">
-        <span class="location">${icon('location_on')}${translated(['Rajkot, Gujarat, India', 'राजकोट, गुजरात, भारत', 'રાજકોટ, ગુજરાત, ભારત'])}</span>
+        <span class="location">${icon('location_on')}${translated(location)}</span>
         <label class="language">${icon('globe')}
           <span class="sr-only">${translated(['Language', 'भाषा', 'ભાષા'])}</span>
           <select id="language">
@@ -93,10 +94,10 @@ function footer(base) {
       </div>
       <div class="footer-contact"><h2>${translated(['Get in touch', 'संपर्क करें', 'સંપર્ક કરો'])}</h2>
         <a href="mailto:${email}">${icon('mail')}${email}</a>
-        <p>${icon('location_on')}${office}</p>
+        <p>${icon('location_on')}${escape(businessAddress)}</p>
       </div>
     </div>
-    <div class="wrap footer-bottom"><span>© 2026 ${brandName}</span><span>${translated(['Rajkot, Gujarat, India', 'राजकोट, गुजरात, भारत', 'રાજકોટ, ગુજરાત, ભારત'])}</span></div>
+    <div class="wrap footer-bottom"><span>© 2026 ${brandName}</span><span>${translated(location)}</span></div>
   </footer>`;
 }
 
@@ -207,7 +208,7 @@ function cta(base) {
 export function homePage() {
   return layout({
     title: 'Fertilizers & Crop Nutrition',
-    description: 'Explore the fertilizer catalog preview and contact Landwirt Crop Science in Rajkot, Gujarat.',
+    description: 'Explore the fertilizer catalog preview and contact Landwirt Crop Science in Paddhari, Gujarat.',
     active: 'home',
     preload: true,
     body: `${carousel()}
@@ -225,8 +226,8 @@ export function homePage() {
           ${photo(seedlingImage, 'A grower inspecting a seedling in field soil', 'story-image')}
           <div class="story-content">
             ${kicker(about)}
-            <h2>${translated(['Crop nutrition from Rajkot', 'राजकोट से फसल पोषण', 'રાજકોટથી પાક પોષણ'])}</h2>
-            <p>${translated(['Landwirt Crop Science is based in Rajkot, Gujarat. Use the catalog to explore fertilizer types and enquire about availability.', 'लैंडविर्ट क्रॉप साइंस राजकोट, गुजरात में स्थित है। उर्वरकों के प्रकार देखें और उपलब्धता के बारे में पूछें।', 'લેન્ડવિર્ટ ક્રોપ સાયન્સ રાજકોટ, ગુજરાતમાં સ્થિત છે. ખાતરના પ્રકારો જુઓ અને ઉપલબ્ધતા વિશે પૂછપરછ કરો.'])}</p>
+            <h2>${translated(['Crop nutrition in Paddhari', 'पडधरी में फसल पोषण', 'પડધરીમાં પાક પોષણ'])}</h2>
+            <p>${translated(['Landwirt Crop Science is based in Paddhari, Gujarat. Use the catalog to explore fertilizer types and enquire about availability.', 'लैंडविर्ट क्रॉप साइंस पडधरी, गुजरात में स्थित है। उर्वरकों के प्रकार देखें और उपलब्धता के बारे में पूछें।', 'લેન્ડવિર્ટ ક્રોપ સાયન્સ પડધરી, ગુજરાતમાં સ્થિત છે. ખાતરના પ્રકારો જુઓ અને ઉપલબ્ધતા વિશે પૂછપરછ કરો.'])}</p>
             ${link('./about-us.html', about, 'button outline')}
           </div>
         </div>
@@ -331,9 +332,9 @@ export function productPage(family, product) {
 export function aboutPage() {
   return layout({
     title: 'About Us',
-    description: 'Learn about Landwirt Crop Science, a crop inputs supplier based in Rajkot, Gujarat.',
+    description: 'Learn about Landwirt Crop Science, a crop inputs supplier based in Paddhari, Gujarat.',
     active: 'about',
-    body: `${pageIntro('./', about, ['A crop inputs supplier based in Rajkot, Gujarat.', 'राजकोट, गुजरात में स्थित कृषि सामग्री आपूर्तिकर्ता।', 'રાજકોટ, ગુજરાત સ્થિત ખેતીની સામગ્રીના સપ્લાયર.'])}
+    body: `${pageIntro('./', about, ['A crop inputs supplier based in Paddhari, Gujarat.', 'पडधरी, गुजरात में स्थित कृषि सामग्री आपूर्तिकर्ता।', 'પડધરી, ગુજરાત સ્થિત ખેતીની સામગ્રીના સપ્લાયર.'])}
       <section class="section"><div class="wrap story-grid">
         ${photo(seedlingImage, 'Hands checking a young crop plant', 'story-image')}
         <div class="story-content"><h2>${translated(['Explore the catalog', 'उत्पाद सूची देखें', 'ઉત્પાદન સૂચિ જુઓ'])}</h2>
@@ -364,9 +365,9 @@ export function contactPage() {
   const address = (label, value) => `<div>${icon('location_on')}<div><dt>${translated(label)}</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(value)}" target="_blank" rel="noopener noreferrer">${escape(value)}</a></dd></div></div>`;
   return layout({
     title: 'Contact',
-    description: 'Contact Landwirt Crop Science in Rajkot. Prepare a product, grade, or distributor enquiry.',
+    description: 'Contact Landwirt Crop Science in Paddhari. Prepare a product, grade, or distributor enquiry.',
     active: 'contact',
-    body: `${pageIntro('./', contact, ['Reach our Rajkot team for product and distribution enquiries.', 'उत्पाद और वितरण संबंधी पूछताछ के लिए हमारी राजकोट टीम से संपर्क करें।', 'ઉત્પાદન અને વિતરણ અંગેની પૂછપરછ માટે અમારી રાજકોટ ટીમનો સંપર્ક કરો.'])}
+    body: `${pageIntro('./', contact, ['Reach our Paddhari team for product and distribution enquiries.', 'उत्पाद और वितरण संबंधी पूछताछ के लिए हमारी पडधरी टीम से संपर्क करें।', 'ઉત્પાદન અને વિતરણ અંગેની પૂછપરછ માટે અમારી પડધરી ટીમનો સંપર્ક કરો.'])}
       <section class="section"><div class="wrap contact-grid">
         <div>
           <h2>${translated(['Send an enquiry', 'पूछताछ भेजें', 'પૂછપરછ મોકલો'])}</h2>
@@ -385,7 +386,7 @@ export function contactPage() {
         <aside class="contact-info"><h2>${translated(['Contact information', 'संपर्क जानकारी', 'સંપર્ક માહિતી'])}</h2>
           <dl>
             <div>${icon('mail')}<div><dt>${translated(['Email', 'ईमेल', 'ઇમેઇલ'])}</dt><dd><a href="mailto:${email}">${email}</a></dd></div></div>
-            ${address(['Registered office', 'पंजीकृत कार्यालय', 'નોંધાયેલ કાર્યાલય'], office)}
+            ${address(['Business address', 'व्यावसायिक पता', 'વ્યવસાયનું સરનામું'], businessAddress)}
           </dl>
         </aside>
       </div></section>`,

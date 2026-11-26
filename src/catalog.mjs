@@ -1,6 +1,6 @@
 export const brandName = 'Landwirt Crop Science';
 export const email = 'landwritcropscience@gmail.com';
-export const office = 'Block 83, Parimal Society, Randal Krupa, behind Akashvani Quarters, University Road, Rajkot, Gujarat 360005';
+export const businessAddress = 'Plot No. 7, Petrol Pump, Movaiya Survey No. 178, Shiv Industrial Park, Jamnagar–Rajkot Hwy, near Nyara, Paddhari, Gujarat 360110';
 
 const item = (id, name, grade = '', specs = {}) => ({ id, name, grade, specs });
 const category = (id, legacy, icon, theme, name, description, products) =>
