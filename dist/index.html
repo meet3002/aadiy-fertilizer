@@ -11,7 +11,7 @@
   <link rel="icon" href="./assets/landwirt-logo.png" type="image/png" sizes="192x192">
   <script src="./assets/theme.js"></script>
   <link rel="stylesheet" href="./assets/styles.css">
-  <link rel="preload" as="image" href="./assets/field.jpg">
+  <link rel="preload" as="image" href="./assets/hero-fields.jpg">
   <script src="./assets/site.js" defer></script>
 </head>
 <body>
@@ -64,9 +64,7 @@
   </header>
   <main id="main" tabindex="-1"><section class="hero" data-carousel aria-label="Highlights" data-aria-hi="मुख्य जानकारी" data-aria-gu="મુખ્ય માહિતી" aria-roledescription="carousel">
     <article class="hero-slide hero-slide-0" data-slide>
-        <img class="hero-image" src="assets/field.jpg" alt="" fetchpriority="high">
-        <div class="hero-shade"></div>
-        <div class="wrap hero-content">
+        <div class="hero-content">
           <p class="kicker"><span data-hi="उर्वरक और फसल पोषण" data-gu="ખાતર અને પાક પોષણ">Fertilizers &amp; crop nutrition</span></p>
           <h1><span data-hi="बेहतर पोषण।" data-gu="વધુ સારું પોષણ.">Better nutrition.</span> <em><span data-hi="बेहतर उपज।" data-gu="વધુ સારી ઉપજ.">Stronger harvests.</span></em></h1>
           <p class="hero-copy"><span data-hi="मिट्टी में देने वाले उर्वरकों से लेकर जल में घुलनशील मिश्रणों तक, फसल की हर अवस्था के लिए उत्पाद देखें।" data-gu="જમીનમાં આપવાના ખાતરથી લઈને પાણીમાં દ્રાવ્ય મિશ્રણો સુધી, પાક વૃદ્ધિના દરેક તબક્કા માટે ખાતરો જુઓ.">From soil application to water-soluble blends, explore fertilizers for every stage of crop growth.</span></p>
@@ -75,10 +73,16 @@
             <a href="./contact.html" class="button ghost"><span data-hi="संपर्क" data-gu="સંપર્ક">Contact</span></a>
           </div>
         </div>
+        <div class="hero-media">
+          <img class="hero-image" src="assets/hero-fields.jpg" alt="" fetchpriority="high">
+          <video class="hero-video" data-hero-video="assets/hero-fields.mp4" data-hero-webm="assets/hero-fields.webm" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <button class="hero-video-toggle" type="button" data-video-toggle hidden>
+            <span data-video-play><span aria-hidden="true">▶</span> <span data-hi="बैनर चलाएँ" data-gu="બેનર ચલાવો">Play banner</span></span>
+            <span data-video-pause hidden><span aria-hidden="true">Ⅱ</span> <span data-hi="बैनर रोकें" data-gu="બેનર રોકો">Pause banner</span></span>
+          </button>
+        </div>
       </article><article class="hero-slide hero-slide-1" data-slide hidden>
-        <img class="hero-image" src="assets/seedling.jpg" alt="" loading="lazy">
-        <div class="hero-shade"></div>
-        <div class="wrap hero-content">
+        <div class="hero-content">
           <p class="kicker"><span data-hi="मिट्टी और जड़ का पोषण" data-gu="જમીન અને મૂળનું પોષણ">Soil &amp; root nutrition</span></p>
           <h2><span data-hi="स्वस्थ मिट्टी।" data-gu="સ્વસ્થ જમીન.">Healthy soil.</span> <em><span data-hi="मजबूत जड़ें।" data-gu="મજબૂત મૂળ.">Strong roots.</span></em></h2>
           <p class="hero-copy"><span data-hi="अपनी फसल पोषण योजना के लिए मृदा अनुप्रयोग उत्पाद, सूक्ष्म पोषक तत्व और जैव उर्वरक देखें।" data-gu="તમારી પાક પોષણ યોજના માટે જમીનમાં આપવાના ખાતર, સૂક્ષ્મ પોષક તત્ત્વો અને જૈવિક ખાતર જુઓ.">Find soil application products, micronutrients and biofertilizers for your crop nutrition plan.</span></p>
@@ -87,10 +91,15 @@
             <a href="./contact.html" class="button ghost"><span data-hi="संपर्क" data-gu="સંપર્ક">Contact</span></a>
           </div>
         </div>
+        <div class="hero-media">
+          <img class="hero-image" src="assets/seedling.jpg" alt="" loading="lazy">
+          <button class="hero-video-toggle" type="button" data-video-toggle hidden>
+            <span data-video-play><span aria-hidden="true">▶</span> <span data-hi="बैनर चलाएँ" data-gu="બેનર ચલાવો">Play banner</span></span>
+            <span data-video-pause hidden><span aria-hidden="true">Ⅱ</span> <span data-hi="बैनर रोकें" data-gu="બેનર રોકો">Pause banner</span></span>
+          </button>
+        </div>
       </article><article class="hero-slide hero-slide-2" data-slide hidden>
-        <img class="hero-image" src="assets/irrigation.jpg" alt="" loading="lazy">
-        <div class="hero-shade"></div>
-        <div class="wrap hero-content">
+        <div class="hero-content">
           <p class="kicker"><span data-hi="उत्पाद चयन" data-gu="ઉત્પાદનની પસંદગી">Product selection</span></p>
           <h2><span data-hi="सही उर्वरक" data-gu="યોગ્ય ખાતર">Find the right</span> <em><span data-hi="ग्रेड खोजें।" data-gu="ગ્રેડ શોધો.">fertilizer grade.</span></em></h2>
           <p class="hero-copy"><span data-hi="उत्पाद सूची देखें या किसी ग्रेड, पैक आकार या फसल के बारे में पूछें।" data-gu="ઉત્પાદન સૂચિ જુઓ અથવા કોઈ ચોક્કસ ગ્રેડ, પેક સાઇઝ કે પાક વિશે પૂછો.">Browse the product catalog or send us an enquiry about a particular grade, pack size or crop.</span></p>
@@ -98,6 +107,14 @@
             <a href="./products.html" class="button lime"><span data-hi="उत्पाद देखें" data-gu="ઉત્પાદનો જુઓ">Explore products</span></a>
             <a href="./contact.html" class="button ghost"><span data-hi="संपर्क" data-gu="સંપર્ક">Contact</span></a>
           </div>
+        </div>
+        <div class="hero-media">
+          <img class="hero-image" src="assets/hero-crops.jpg" alt="" loading="lazy">
+          <video class="hero-video" data-hero-video="assets/hero-crops.mp4" data-hero-webm="assets/hero-crops.webm" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <button class="hero-video-toggle" type="button" data-video-toggle hidden>
+            <span data-video-play><span aria-hidden="true">▶</span> <span data-hi="बैनर चलाएँ" data-gu="બેનર ચલાવો">Play banner</span></span>
+            <span data-video-pause hidden><span aria-hidden="true">Ⅱ</span> <span data-hi="बैनर रोकें" data-gu="બેનર રોકો">Pause banner</span></span>
+          </button>
         </div>
       </article>
     <div class="wrap hero-controls">
@@ -108,6 +125,46 @@
       </div>
     </div>
   </section>
+      <section class="section feature-section" aria-labelledby="feature-title">
+    <div class="wrap">
+      <div class="section-heading feature-heading">
+        <h2 id="feature-title"><span data-hi="उत्पाद देखने से पूछताछ तक" data-gu="ઉત્પાદન જોવાથી પૂછપરછ સુધી">From browsing to enquiry</span></h2>
+        <p><span data-hi="कृषि उत्पाद देखें, जानकारी की तुलना करें और लैंडविर्ट टीम से अपनी ज़रूरत के बारे में पूछें।" data-gu="ખેતીનાં ઉત્પાદનો જુઓ, વિગતો સરખાવો અને તમારી જરૂરિયાત વિશે લેન્ડવિર્ટ ટીમને પૂછો.">Look up crop inputs, compare listed details, and ask the Landwirt team about what you need.</span></p>
+      </div>
+      <div class="feature-layout">
+        <div class="feature-stage" aria-hidden="true">
+          <img class="feature-stage-image is-current" data-feature-photo="0" src="assets/irrigation.jpg" alt="" loading="lazy" decoding="async"><img class="feature-stage-image" data-feature-photo="1" src="assets/maize.jpg" alt="" loading="lazy" decoding="async"><img class="feature-stage-image" data-feature-photo="2" src="assets/seedling.jpg" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="feature-list">
+          <article class="feature-card is-current" data-feature-step="0" data-reveal>
+            <img class="feature-card-image" src="assets/irrigation.jpg" alt="" loading="lazy" decoding="async">
+            <div class="feature-card-copy">
+              <span class="feature-icon"><span class="icon" aria-hidden="true">search</span></span>
+              <h3><span data-hi="उत्पाद या ग्रेड खोजें" data-gu="ઉત્પાદન અથવા ગ્રેડ શોધો">Find a product or grade</span></h3>
+              <p><span data-hi="नाम से उत्पाद खोजें या श्रेणी चुनें। पैक आकार और उपलब्ध विवरण देखने के लिए उत्पाद खोलें।" data-gu="નામથી ઉત્પાદન શોધો અથવા શ્રેણી પસંદ કરો. પેક સાઇઝ અને ઉપલબ્ધ વિગતો માટે ઉત્પાદન ખોલો.">Search by product name or narrow the catalog by category. Open a product to see the available pack sizes and listed details.</span></p>
+              <a href="./products.html" class="button outline"><span data-hi="उत्पाद देखें" data-gu="ઉત્પાદનો જુઓ">Explore products</span></a>
+            </div>
+          </article><article class="feature-card" data-feature-step="1" data-reveal>
+            <img class="feature-card-image" src="assets/maize.jpg" alt="" loading="lazy" decoding="async">
+            <div class="feature-card-copy">
+              <span class="feature-icon"><span class="icon" aria-hidden="true">agriculture</span></span>
+              <h3><span data-hi="फसल के अनुसार पूछताछ करें" data-gu="પાક મુજબ પૂછપરછ કરો">Enquire by crop</span></h3>
+              <p><span data-hi="अपनी फसल चुनें ताकि उसका नाम पूछताछ में जुड़ जाए और लैंडविर्ट टीम आपकी मदद कर सके।" data-gu="તમે ઉગાડો છો તે પાક પસંદ કરો જેથી તેનું નામ પૂછપરછમાં ઉમેરાય અને લેન્ડવિર્ટ ટીમ મદદ કરી શકે.">Pick the crop you grow to include it in your enquiry and give the Landwirt team a starting point.</span></p>
+              <a href="./services-details.html" class="button outline"><span data-hi="फसलें देखें" data-gu="પાકો જુઓ">Browse crops</span></a>
+            </div>
+          </article><article class="feature-card" data-feature-step="2" data-reveal>
+            <img class="feature-card-image" src="assets/seedling.jpg" alt="" loading="lazy" decoding="async">
+            <div class="feature-card-copy">
+              <span class="feature-icon"><span class="icon" aria-hidden="true">forum</span></span>
+              <h3><span data-hi="पैक और उपलब्धता के बारे में पूछें" data-gu="પેક અને ઉપલબ્ધતા વિશે પૂછો">Ask about packs and availability</span></h3>
+              <p><span data-hi="किसी उत्पाद, ग्रेड या पैक आकार के बारे में पडधरी की टीम को WhatsApp पर पूछताछ भेजें।" data-gu="કોઈ ચોક્કસ ઉત્પાદન, ગ્રેડ અથવા પેક સાઇઝ વિશે પડધરીની ટીમને WhatsApp પર પૂછપરછ મોકલો.">Send the Paddhari team a WhatsApp enquiry about a particular product, grade or pack size.</span></p>
+              <a href="./contact.html" class="button outline"><span data-hi="पूछताछ करें" data-gu="પૂછપરછ કરો">Make an enquiry</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
       <section class="section section-categories" id="product-categories">
         <div class="wrap">
           <div class="section-heading">
@@ -115,35 +172,35 @@
             <p><span data-hi="आठ उर्वरक श्रेणियों में नमूना उत्पाद देखें।" data-gu="આઠ ખાતર શ્રેણીઓમાં નમૂનાનાં ઉત્પાદનો જુઓ.">Browse sample listings across eight fertilizer categories.</span></p>
           </div>
           <div class="category-grid category-grid-featured">
-    <a class="category-card theme-olive category-lead has-category-photo" href="./categories/bio-insecticides.html">
+    <a class="category-card theme-olive category-lead has-category-photo" href="./categories/bio-insecticides.html" data-reveal>
         <img class="category-image" src="./assets/irrigation.jpg" alt="" loading="lazy" decoding="async">
         
         <span class="category-copy"><h3><span data-hi="जैव कीटनाशक" data-gu="જૈવિક જંતુનાશકો">Bio Insecticides</span></h3><p><span data-hi="वर्तमान लेबल, पैक आकार और उपलब्धता के लिए संपर्क करें।" data-gu="હાલના લેબલ, પેક માપ અને ઉપલબ્ધતા માટે સંપર્ક કરો.">Contact us for current label, pack size and availability.</span></p></span>
-      </a><a class="category-card theme-gold has-category-photo" href="./categories/fungicides.html">
+      </a><a class="category-card theme-gold has-category-photo" href="./categories/fungicides.html" data-reveal>
         <img class="category-product-image" src="./assets/products/fungicides-mancozeb-75-wp.jpg" alt="" loading="lazy" decoding="async">
         
         <span class="category-copy"><h3><span data-hi="कवकनाशी" data-gu="ફૂગનાશકો">Fungicides</span></h3><p><span data-hi="फसल रोग प्रबंधन के लिए कवकनाशी उत्पाद।" data-gu="પાક રોગ વ્યવસ્થાપન માટે ફૂગનાશક ઉત્પાદનો.">Fungicide products for crop disease management.</span></p></span>
-      </a><a class="category-card theme-plum has-category-photo" href="./categories/systemic-fungicide.html">
+      </a><a class="category-card theme-plum has-category-photo" href="./categories/systemic-fungicide.html" data-reveal>
         <img class="category-product-image" src="./assets/products/systemic-fungicide-landwirt-systemic-fungicide.jpg" alt="" loading="lazy" decoding="async">
         
         <span class="category-copy"><h3><span data-hi="सिस्टमिक कवकनाशी" data-gu="સિસ્ટેમિક ફૂગનાશક">Systemic Fungicide</span></h3><p><span data-hi="फसल सुरक्षा के लिए सिस्टमिक कवकनाशी।" data-gu="પાક સુરક્ષા માટે સિસ્ટમિક ફૂગનાશકો.">Systemic fungicide products for crop protection.</span></p></span>
-      </a><a class="category-card theme-terra has-category-photo" href="./categories/agriculture-herbicide.html">
+      </a><a class="category-card theme-terra has-category-photo" href="./categories/agriculture-herbicide.html" data-reveal>
         <img class="category-product-image" src="./assets/products/agriculture-herbicide-pendiwirt-extra-herbicides.jpg" alt="" loading="lazy" decoding="async">
         
         <span class="category-copy"><h3><span data-hi="कृषि शाकनाशी" data-gu="કૃષિ શાકનાશકો">Agriculture Herbicide</span></h3><p><span data-hi="कृषि खरपतवार प्रबंधन के लिए शाकनाशी उत्पाद।" data-gu="કૃષિ નીંદણ વ્યવસ્થાપન માટે શાકનાશક ઉત્પાદનો.">Herbicide products for agricultural weed management.</span></p></span>
-      </a><a class="category-card theme-olive has-category-photo" href="./categories/organic-fungicide.html">
+      </a><a class="category-card theme-olive has-category-photo" href="./categories/organic-fungicide.html" data-reveal>
         <img class="category-product-image" src="./assets/products/organic-fungicide-hexawirt-fungicide.jpg" alt="" loading="lazy" decoding="async">
         
         <span class="category-copy"><h3><span data-hi="जैविक कवकनाशी" data-gu="જૈવિક ફૂગનાશક">Organic Fungicide</span></h3><p><span data-hi="फसल सुरक्षा के लिए जैविक कवकनाशी उत्पाद।" data-gu="પાક સુરક્ષા માટે જૈવિક ફૂગનાશક ઉત્પાદનો.">Organic fungicide products for crop protection.</span></p></span>
-      </a><a class="category-card theme-blue has-category-photo" href="./categories/agricultural-insecticide.html">
+      </a><a class="category-card theme-blue has-category-photo" href="./categories/agricultural-insecticide.html" data-reveal>
         <img class="category-product-image" src="./assets/products/agricultural-insecticide-buprofezin-25-sc.jpg" alt="" loading="lazy" decoding="async">
         
         <span class="category-copy"><h3><span data-hi="कृषि कीटनाशक" data-gu="કૃષિ જંતુનાશકો">Agricultural Insecticide</span></h3><p><span data-hi="कृषि फसल सुरक्षा के लिए कीटनाशक उत्पाद।" data-gu="કૃષિ પાક સુરક્ષા માટે જંતુનાશક ઉત્પાદનો.">Insecticide products for agricultural crop protection.</span></p></span>
-      </a><a class="category-card theme-plum has-category-photo" href="./categories/plant-growth-inputs.html">
+      </a><a class="category-card theme-plum has-category-photo" href="./categories/plant-growth-inputs.html" data-reveal>
         <img class="category-product-image" src="./assets/products/plant-growth-inputs-double-upaj.jpg" alt="" loading="lazy" decoding="async">
         
         <span class="category-copy"><h3><span data-hi="पौध वृद्धि उत्पाद" data-gu="છોડ વૃદ્ધિ ઉત્પાદનો">Plant Growth Inputs</span></h3><p><span data-hi="पौध वृद्धि और फसल प्रदर्शन के लिए उत्पाद।" data-gu="છોડ વૃદ્ધિ અને પાક કામગીરી માટે ઉત્પાદનો.">Plant growth and crop performance inputs.</span></p></span>
-      </a><a class="category-card theme-terra category-wide has-category-photo" href="./categories/specialty-inputs.html">
+      </a><a class="category-card theme-terra category-wide has-category-photo" href="./categories/specialty-inputs.html" data-reveal>
         <img class="category-product-image" src="./assets/products/specialty-inputs-sulphur-powder-80-wdg.jpg" alt="" loading="lazy" decoding="async">
         
         <span class="category-copy"><h3><span data-hi="विशेष कृषि उत्पाद" data-gu="વિશેષ કૃષિ ઉત્પાદનો">Specialty Inputs</span></h3><p><span data-hi="अतिरिक्त विशेष फसल सुरक्षा और पोषण उत्पाद।" data-gu="વધારાના ખાસ પાક સુરક્ષા અને પોષણ ઉત્પાદનો.">Additional specialty crop protection and nutrition inputs.</span></p></span>
@@ -151,29 +208,10 @@
   </div>
         </div>
       </section>
-      <section class="section home-capabilities">
-        <div class="wrap">
-          <div class="section-heading">
-            <div><p class="kicker"><span data-hi="हम किसमें मदद करते हैं" data-gu="અમે શેમાં મદદ કરીએ છીએ">What we help with</span></p><h2><span data-hi="फसल सुरक्षा के हर चरण के लिए सहायता" data-gu="પાક સુરક્ષાના દરેક તબક્કા માટે સહાય">Support for every stage of crop protection</span></h2></div>
-            <p><span data-hi="पोषण, फसल सुरक्षा और पौध प्रदर्शन उत्पादों की व्यावहारिक जानकारी देखें।" data-gu="પોષણ, પાક સુરક્ષા અને છોડ કામગીરી ઉત્પાદનોની વ્યવહારુ માહિતી જુઓ.">Find practical product information across nutrition, crop protection and plant performance inputs.</span></p>
-          </div>
-          <div class="capability-grid">
-            <article class="capability-card"><span class="icon" aria-hidden="true">verified</span><h3><span data-hi="स्पष्ट उत्पाद जानकारी" data-gu="સ્પષ્ટ ઉત્પાદન માહિતી">Clear product information</span></h3><p><span data-hi="पूछताछ से पहले फॉर्मूलेशन, पैकिंग और सूचीबद्ध विवरण देखें।" data-gu="પૂછપરછ પહેલાં ફોર્મ્યુલેશન, પેકિંગ અને સૂચિબદ્ધ વિગતો જુઓ.">Browse formulation, packaging and listed specifications before making an enquiry.</span></p></article>
-            <article class="capability-card"><span class="icon" aria-hidden="true">agriculture</span><h3><span data-hi="अपनी फसल के लिए चुनें" data-gu="તમારા પાક માટે પસંદ કરો">Choose for your crop</span></h3><p><span data-hi="15 फसल विकल्पों में से चुनें और WhatsApp पूछताछ में फसल का नाम भेजें।" data-gu="15 પાક વિકલ્પોમાંથી પસંદ કરો અને WhatsApp પૂછપરછમાં પાકનું નામ મોકલો.">Start with one of 15 crop options and share the crop in your WhatsApp enquiry.</span></p></article>
-            <article class="capability-card"><span class="icon" aria-hidden="true">forum</span><h3><span data-hi="सीधा उत्पाद समर्थन" data-gu="સીધું ઉત્પાદન સહાય">Direct product support</span></h3><p><span data-hi="वर्तमान लेबल, पैक आकार, उपलब्धता और उपयोग मार्गदर्शन के बारे में पूछें।" data-gu="હાલના લેબલ, પેક સાઇઝ, ઉપલબ્ધતા અને ઉપયોગ માર્ગદર્શન વિશે પૂછો.">Ask about current labels, pack sizes, availability and suitable application guidance.</span></p></article>
-          </div>
-          <div class="home-numbers" aria-label="Catalog totals">
-            <div><strong>47</strong><span><span data-hi="उत्पाद" data-gu="ઉત્પાદનો">Products</span></span></div>
-            <div><strong>8</strong><span><span data-hi="श्रेणियाँ" data-gu="શ્રેણીઓ">Categories</span></span></div>
-            <div><strong>15</strong><span><span data-hi="फसलें" data-gu="પાકો">Crops</span></span></div>
-            <div><strong>1</strong><span><span data-hi="सीधा पूछताछ मार्ग" data-gu="સીધો પૂછપરછ માર્ગ">Direct enquiry route</span></span></div>
-          </div>
-        </div>
-      </section>
       <section class="section section-about">
         <div class="wrap story-grid">
           <img class="story-image" src="assets/seedling.jpg" alt="A grower inspecting a seedling in field soil" loading="lazy" decoding="async">
-          <div class="story-content">
+          <div class="story-content" data-reveal>
             <p class="kicker"><span data-hi="हमारे बारे में" data-gu="અમારા વિશે">About Us</span></p>
             <h2><span data-hi="पडधरी में फसल पोषण" data-gu="પડધરીમાં પાક પોષણ">Crop nutrition in Paddhari</span></h2>
             <p><span data-hi="लैंडविर्ट क्रॉप साइंस पडधरी, गुजरात में स्थित है। उर्वरकों के प्रकार देखें और उपलब्धता के बारे में पूछें।" data-gu="લેન્ડવિર્ટ ક્રોપ સાયન્સ પડધરી, ગુજરાતમાં સ્થિત છે. ખાતરના પ્રકારો જુઓ અને ઉપલબ્ધતા વિશે પૂછપરછ કરો.">Landwirt Crop Science is based in Paddhari, Gujarat. Use the catalog to explore fertilizer types and enquire about availability.</span></p>
@@ -181,26 +219,10 @@
           </div>
         </div>
       </section>
-      <section class="section home-distribution">
-        <div class="wrap distribution-grid">
-          <div class="distribution-copy">
-            <p class="kicker"><span data-hi="किसान और वितरक" data-gu="ખેડૂત અને વિતરકો">Growers &amp; distributors</span></p>
-            <h2><span data-hi="तेज़ निर्णय के लिए व्यवस्थित कृषि उत्पाद" data-gu="ઝડપી નિર્ણય માટે સુવ્યવસ્થિત કૃષિ ઉત્પાદનો">Crop inputs, organized for quicker decisions</span></h2>
-            <p><span data-hi="ग्रेड, पैकेजिंग और सूचीबद्ध कीमतों की तुलना करें, फिर ज़रूरी उत्पाद या फसल के लिए स्पष्ट पूछताछ भेजें।" data-gu="ગ્રેડ, પેકેજિંગ અને સૂચિબદ્ધ કિંમતો સરખાવો, પછી જરૂરી ઉત્પાદન કે પાક માટે સ્પષ્ટ પૂછપરછ મોકલો.">Use the product pages to compare grades, packaging and listed prices, then send a focused enquiry for the product or crop you need.</span></p>
-            <ul class="distribution-list">
-              <li><span class="icon" aria-hidden="true">check_circle</span><span data-hi="उत्पाद-विशिष्ट पैकेजिंग विवरण" data-gu="ઉત્પાદન-વિશિષ્ટ પેકેજિંગ વિગતો">Product-specific packaging details</span></li>
-              <li><span class="icon" aria-hidden="true">check_circle</span><span data-hi="फसल-आधारित पूछताछ लिंक" data-gu="પાક-કેન્દ્રિત પૂછપરછ લિંક્સ">Crop-focused enquiry links</span></li>
-              <li><span class="icon" aria-hidden="true">check_circle</span><span data-hi="WhatsApp के लिए तैयार पूछताछ संदेश" data-gu="WhatsApp માટે તૈયાર પૂછપરછ સંદેશ">WhatsApp-ready enquiry messages</span></li>
-            </ul>
-            <div class="distribution-actions"><a href="./products.html" class="button primary"><span data-hi="सभी उत्पाद देखें" data-gu="બધા ઉત્પાદનો જુઓ">Browse all products</span></a><a href="./contact.html" class="button outline"><span data-hi="पूछताछ करें" data-gu="પૂછપરછ કરો">Make an enquiry</span></a></div>
-          </div>
-          <div class="distribution-image"><img class="distribution-photo" src="assets/irrigation.jpg" alt="Field irrigation supporting healthy crop growth" loading="lazy" decoding="async"><div class="distribution-badge"><strong>47</strong><span><span data-hi="एक सूची में उत्पाद" data-gu="એક સૂચિમાં ઉત્પાદનો">products in one catalog</span></span></div></div>
-        </div>
-      </section>
       <section class="section crop-section">
         <img class="crop-overview-image" src="assets/maize.jpg" alt="" loading="lazy" decoding="async">
         <div class="wrap crop-overview">
-          <div class="crop-overview-content">
+          <div class="crop-overview-content" data-reveal>
             <p class="kicker"><span data-hi="सेवाएँ" data-gu="સેવાઓ">Services</span></p>
             <h2><span data-hi="अपनी फसल से शुरू करें" data-gu="તમારા પાકથી શરૂઆત કરો">Start with your crop</span></h2>
             <p><span data-hi="आप क्या उगाते हैं, हमें बताएँ ताकि हम उत्पाद की जानकारी ढूँढने में मदद कर सकें।" data-gu="તમે શું ઉગાડો છો તે જણાવો જેથી અમે ઉત્પાદનની માહિતી શોધવામાં મદદ કરી શકીએ.">Tell us what you grow so we can help you find product information.</span></p>

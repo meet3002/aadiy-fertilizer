@@ -9,7 +9,6 @@ const enquiry = ['Make an enquiry', 'पूछताछ करें', 'પૂ�
 const allProducts = ['Explore products', 'उत्पाद देखें', 'ઉત્પાદનો જુઓ'];
 const catalogLabel = ['Catalog preview', 'उत्पाद सूची का पूर्वावलोकन', 'ઉત્પાદન સૂચિનું પૂર્વાવલોકન'];
 const location = ['Paddhari, Gujarat, India', 'पडधरी, गुजरात, भारत', 'પડધરી, ગુજરાત, ભારત'];
-const fieldImage = 'assets/field.jpg';
 const seedlingImage = 'assets/seedling.jpg';
 const irrigationImage = 'assets/irrigation.jpg';
 const maizeImage = 'assets/maize.jpg';
@@ -110,7 +109,7 @@ function footer(base) {
   </footer>`;
 }
 
-export function layout({ title, description, active, body, base = './', preload = false }) {
+export function layout({ title, description, active, body, base = './', preloadImage }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -124,7 +123,7 @@ export function layout({ title, description, active, body, base = './', preload 
   <link rel="icon" href="${base}${logoImage}" type="image/png" sizes="192x192">
   <script src="${base}assets/theme.js"></script>
   <link rel="stylesheet" href="${base}assets/styles.css">
-  ${preload ? `<link rel="preload" as="image" href="${base}${fieldImage}">` : ''}
+  ${preloadImage ? `<link rel="preload" as="image" href="${base}${preloadImage}">` : ''}
   <script src="${base}assets/site.js" defer></script>
 </head>
 <body>
@@ -138,7 +137,8 @@ export function layout({ title, description, active, body, base = './', preload 
 
 const slides = [
   {
-    photo: fieldImage,
+    photo: 'assets/hero-fields.jpg',
+    video: 'assets/hero-fields.mp4',
     first: ['Better nutrition.', 'बेहतर पोषण।', 'વધુ સારું પોષણ.'],
     second: ['Stronger harvests.', 'बेहतर उपज।', 'વધુ સારી ઉપજ.'],
     copy: ['From soil application to water-soluble blends, explore fertilizers for every stage of crop growth.',
@@ -156,7 +156,8 @@ const slides = [
     label: ['Soil & root nutrition', 'मिट्टी और जड़ का पोषण', 'જમીન અને મૂળનું પોષણ'],
   },
   {
-    photo: irrigationImage,
+    photo: 'assets/hero-crops.jpg',
+    video: 'assets/hero-crops.mp4',
     first: ['Find the right', 'सही उर्वरक', 'યોગ્ય ખાતર'],
     second: ['fertilizer grade.', 'ग्रेड खोजें।', 'ગ્રેડ શોધો.'],
     copy: ['Browse the product catalog or send us an enquiry about a particular grade, pack size or crop.',
@@ -172,9 +173,7 @@ function carousel() {
     ${slides.map((slide, index) => {
       const titleTag = index === 0 ? 'h1' : 'h2';
       return `<article class="hero-slide hero-slide-${index}" data-slide${index ? ' hidden' : ''}>
-        <img class="hero-image" src="${slide.photo}" alt="" ${index ? 'loading="lazy"' : 'fetchpriority="high"'}>
-        <div class="hero-shade"></div>
-        <div class="wrap hero-content">
+        <div class="hero-content">
           ${kicker(slide.label)}
           <${titleTag}>${translated(slide.first)} <em>${translated(slide.second)}</em></${titleTag}>
           <p class="hero-copy">${translated(slide.copy)}</p>
@@ -182,6 +181,13 @@ function carousel() {
             ${link('./products.html', allProducts, 'button lime')}
             ${link('./contact.html', contact, 'button ghost')}
           </div>
+        </div>
+        <div class="hero-media">
+          <img class="hero-image" src="${slide.photo}" alt="" ${index ? 'loading="lazy"' : 'fetchpriority="high"'}>${slide.video ? `\n          <video class="hero-video" data-hero-video="${slide.video}" data-hero-webm="${slide.video.replace(/\.mp4$/, '.webm')}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}
+          <button class="hero-video-toggle" type="button" data-video-toggle hidden>
+            <span data-video-play><span aria-hidden="true">▶</span> ${translated(['Play banner', 'बैनर चलाएँ', 'બેનર ચલાવો'])}</span>
+            <span data-video-pause hidden><span aria-hidden="true">Ⅱ</span> ${translated(['Pause banner', 'बैनर रोकें', 'બેનર રોકો'])}</span>
+          </button>
         </div>
       </article>`;
     }).join('')}
@@ -205,7 +211,7 @@ function categoryCards(base, highlight = false) {
       const wide = highlight && category.id === 'specialty-inputs';
       const firstProduct = category.products[0];
       const hasPhoto = Boolean(firstProduct && productImages[firstProduct.name]);
-      return `<a class="category-card theme-${category.theme}${lead ? ' category-lead' : ''}${wide ? ' category-wide' : ''}${hasPhoto ? ' has-category-photo' : ''}" href="${base}${categoryUrl(category)}">${lead ? `\n        ${photo(base + irrigationImage, '', 'category-image')}` : hasPhoto ? `\n        ${photo(`${base}assets/products/${category.id}-${firstProduct.id}.jpg`, '', 'category-product-image')}` : ''}
+      return `<a class="category-card theme-${category.theme}${lead ? ' category-lead' : ''}${wide ? ' category-wide' : ''}${hasPhoto ? ' has-category-photo' : ''}" href="${base}${categoryUrl(category)}"${highlight ? ' data-reveal' : ''}>${lead ? `\n        ${photo(base + irrigationImage, '', 'category-image')}` : hasPhoto ? `\n        ${photo(`${base}assets/products/${category.id}-${firstProduct.id}.jpg`, '', 'category-product-image')}` : ''}
         ${hasPhoto ? '' : `<span class="category-icon">${icon(category.icon)}</span>`}
         <span class="category-copy"><h3>${translated(category.name)}</h3><p>${translated(category.description)}</p></span>
       </a>`;
@@ -239,6 +245,57 @@ function cropLinks(base) {
   return `<div class="crop-grid">${crops.map(([id, ...name]) => `<a href="${base}services-details.html#${id}" class="crop-link">${cropArtwork(id)}${translated(name)}</a>`).join('')}</div>`;
 }
 
+const features = [
+  {
+    image: irrigationImage, icon: 'search', href: './products.html', action: allProducts,
+    title: ['Find a product or grade', 'उत्पाद या ग्रेड खोजें', 'ઉત્પાદન અથવા ગ્રેડ શોધો'],
+    copy: ['Search by product name or narrow the catalog by category. Open a product to see the available pack sizes and listed details.',
+      'नाम से उत्पाद खोजें या श्रेणी चुनें। पैक आकार और उपलब्ध विवरण देखने के लिए उत्पाद खोलें।',
+      'નામથી ઉત્પાદન શોધો અથવા શ્રેણી પસંદ કરો. પેક સાઇઝ અને ઉપલબ્ધ વિગતો માટે ઉત્પાદન ખોલો.'],
+  },
+  {
+    image: maizeImage, icon: 'agriculture', href: './services-details.html', action: ['Browse crops', 'फसलें देखें', 'પાકો જુઓ'],
+    title: ['Enquire by crop', 'फसल के अनुसार पूछताछ करें', 'પાક મુજબ પૂછપરછ કરો'],
+    copy: ['Pick the crop you grow to include it in your enquiry and give the Landwirt team a starting point.',
+      'अपनी फसल चुनें ताकि उसका नाम पूछताछ में जुड़ जाए और लैंडविर्ट टीम आपकी मदद कर सके।',
+      'તમે ઉગાડો છો તે પાક પસંદ કરો જેથી તેનું નામ પૂછપરછમાં ઉમેરાય અને લેન્ડવિર્ટ ટીમ મદદ કરી શકે.'],
+  },
+  {
+    image: seedlingImage, icon: 'forum', href: './contact.html', action: enquiry,
+    title: ['Ask about packs and availability', 'पैक और उपलब्धता के बारे में पूछें', 'પેક અને ઉપલબ્ધતા વિશે પૂછો'],
+    copy: ['Send the Paddhari team a WhatsApp enquiry about a particular product, grade or pack size.',
+      'किसी उत्पाद, ग्रेड या पैक आकार के बारे में पडधरी की टीम को WhatsApp पर पूछताछ भेजें।',
+      'કોઈ ચોક્કસ ઉત્પાદન, ગ્રેડ અથવા પેક સાઇઝ વિશે પડધરીની ટીમને WhatsApp પર પૂછપરછ મોકલો.'],
+  },
+];
+
+function featureOverview() {
+  return `<section class="section feature-section" aria-labelledby="feature-title">
+    <div class="wrap">
+      <div class="section-heading feature-heading">
+        <h2 id="feature-title">${translated(['From browsing to enquiry', 'उत्पाद देखने से पूछताछ तक', 'ઉત્પાદન જોવાથી પૂછપરછ સુધી'])}</h2>
+        <p>${translated(['Look up crop inputs, compare listed details, and ask the Landwirt team about what you need.', 'कृषि उत्पाद देखें, जानकारी की तुलना करें और लैंडविर्ट टीम से अपनी ज़रूरत के बारे में पूछें।', 'ખેતીનાં ઉત્પાદનો જુઓ, વિગતો સરખાવો અને તમારી જરૂરિયાત વિશે લેન્ડવિર્ટ ટીમને પૂછો.'])}</p>
+      </div>
+      <div class="feature-layout">
+        <div class="feature-stage" aria-hidden="true">
+          ${features.map(({ image }, index) => `<img class="feature-stage-image${index === 0 ? ' is-current' : ''}" data-feature-photo="${index}" src="${image}" alt="" loading="lazy" decoding="async">`).join('')}
+        </div>
+        <div class="feature-list">
+          ${features.map((feature, index) => `<article class="feature-card${index === 0 ? ' is-current' : ''}" data-feature-step="${index}" data-reveal>
+            ${photo(feature.image, '', 'feature-card-image')}
+            <div class="feature-card-copy">
+              <span class="feature-icon">${icon(feature.icon)}</span>
+              <h3>${translated(feature.title)}</h3>
+              <p>${translated(feature.copy)}</p>
+              ${link(feature.href, feature.action, 'button outline')}
+            </div>
+          </article>`).join('')}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 function cta(base) {
   return `<section class="section-cta"><div class="wrap cta-inner">
     <div><h2>${translated(['Have a product in mind?', 'किसी उत्पाद की तलाश है?', 'કોઈ ઉત્પાદન શોધી રહ્યા છો?'])}</h2>
@@ -252,8 +309,9 @@ export function homePage() {
     title: 'Fertilizers & Crop Nutrition',
     description: 'Explore the fertilizer catalog preview and contact Landwirt Crop Science in Paddhari, Gujarat.',
     active: 'home',
-    preload: true,
+    preloadImage: slides[0].photo,
     body: `${carousel()}
+      ${featureOverview()}
       <section class="section section-categories" id="product-categories">
         <div class="wrap">
           <div class="section-heading">
@@ -263,29 +321,10 @@ export function homePage() {
           ${categoryCards('./', true)}
         </div>
       </section>
-      <section class="section home-capabilities">
-        <div class="wrap">
-          <div class="section-heading">
-            <div>${kicker(['What we help with', 'हम किसमें मदद करते हैं', 'અમે શેમાં મદદ કરીએ છીએ'])}<h2>${translated(['Support for every stage of crop protection', 'फसल सुरक्षा के हर चरण के लिए सहायता', 'પાક સુરક્ષાના દરેક તબક્કા માટે સહાય'])}</h2></div>
-            <p>${translated(['Find practical product information across nutrition, crop protection and plant performance inputs.', 'पोषण, फसल सुरक्षा और पौध प्रदर्शन उत्पादों की व्यावहारिक जानकारी देखें।', 'પોષણ, પાક સુરક્ષા અને છોડ કામગીરી ઉત્પાદનોની વ્યવહારુ માહિતી જુઓ.'])}</p>
-          </div>
-          <div class="capability-grid">
-            <article class="capability-card">${icon('verified')}<h3>${translated(['Clear product information', 'स्पष्ट उत्पाद जानकारी', 'સ્પષ્ટ ઉત્પાદન માહિતી'])}</h3><p>${translated(['Browse formulation, packaging and listed specifications before making an enquiry.', 'पूछताछ से पहले फॉर्मूलेशन, पैकिंग और सूचीबद्ध विवरण देखें।', 'પૂછપરછ પહેલાં ફોર્મ્યુલેશન, પેકિંગ અને સૂચિબદ્ધ વિગતો જુઓ.'])}</p></article>
-            <article class="capability-card">${icon('agriculture')}<h3>${translated(['Choose for your crop', 'अपनी फसल के लिए चुनें', 'તમારા પાક માટે પસંદ કરો'])}</h3><p>${translated(['Start with one of 15 crop options and share the crop in your WhatsApp enquiry.', '15 फसल विकल्पों में से चुनें और WhatsApp पूछताछ में फसल का नाम भेजें।', '15 પાક વિકલ્પોમાંથી પસંદ કરો અને WhatsApp પૂછપરછમાં પાકનું નામ મોકલો.'])}</p></article>
-            <article class="capability-card">${icon('forum')}<h3>${translated(['Direct product support', 'सीधा उत्पाद समर्थन', 'સીધું ઉત્પાદન સહાય'])}</h3><p>${translated(['Ask about current labels, pack sizes, availability and suitable application guidance.', 'वर्तमान लेबल, पैक आकार, उपलब्धता और उपयोग मार्गदर्शन के बारे में पूछें।', 'હાલના લેબલ, પેક સાઇઝ, ઉપલબ્ધતા અને ઉપયોગ માર્ગદર્શન વિશે પૂછો.'])}</p></article>
-          </div>
-          <div class="home-numbers" aria-label="Catalog totals">
-            <div><strong>47</strong><span>${translated(['Products', 'उत्पाद', 'ઉત્પાદનો'])}</span></div>
-            <div><strong>8</strong><span>${translated(['Categories', 'श्रेणियाँ', 'શ્રેણીઓ'])}</span></div>
-            <div><strong>15</strong><span>${translated(['Crops', 'फसलें', 'પાકો'])}</span></div>
-            <div><strong>1</strong><span>${translated(['Direct enquiry route', 'सीधा पूछताछ मार्ग', 'સીધો પૂછપરછ માર્ગ'])}</span></div>
-          </div>
-        </div>
-      </section>
       <section class="section section-about">
         <div class="wrap story-grid">
           ${photo(seedlingImage, 'A grower inspecting a seedling in field soil', 'story-image')}
-          <div class="story-content">
+          <div class="story-content" data-reveal>
             ${kicker(about)}
             <h2>${translated(['Crop nutrition in Paddhari', 'पडधरी में फसल पोषण', 'પડધરીમાં પાક પોષણ'])}</h2>
             <p>${translated(['Landwirt Crop Science is based in Paddhari, Gujarat. Use the catalog to explore fertilizer types and enquire about availability.', 'लैंडविर्ट क्रॉप साइंस पडधरी, गुजरात में स्थित है। उर्वरकों के प्रकार देखें और उपलब्धता के बारे में पूछें।', 'લેન્ડવિર્ટ ક્રોપ સાયન્સ પડધરી, ગુજરાતમાં સ્થિત છે. ખાતરના પ્રકારો જુઓ અને ઉપલબ્ધતા વિશે પૂછપરછ કરો.'])}</p>
@@ -293,26 +332,10 @@ export function homePage() {
           </div>
         </div>
       </section>
-      <section class="section home-distribution">
-        <div class="wrap distribution-grid">
-          <div class="distribution-copy">
-            ${kicker(['Growers & distributors', 'किसान और वितरक', 'ખેડૂત અને વિતરકો'])}
-            <h2>${translated(['Crop inputs, organized for quicker decisions', 'तेज़ निर्णय के लिए व्यवस्थित कृषि उत्पाद', 'ઝડપી નિર્ણય માટે સુવ્યવસ્થિત કૃષિ ઉત્પાદનો'])}</h2>
-            <p>${translated(['Use the product pages to compare grades, packaging and listed prices, then send a focused enquiry for the product or crop you need.', 'ग्रेड, पैकेजिंग और सूचीबद्ध कीमतों की तुलना करें, फिर ज़रूरी उत्पाद या फसल के लिए स्पष्ट पूछताछ भेजें।', 'ગ્રેડ, પેકેજિંગ અને સૂચિબદ્ધ કિંમતો સરખાવો, પછી જરૂરી ઉત્પાદન કે પાક માટે સ્પષ્ટ પૂછપરછ મોકલો.'])}</p>
-            <ul class="distribution-list">
-              <li>${icon('check_circle')}${translated(['Product-specific packaging details', 'उत्पाद-विशिष्ट पैकेजिंग विवरण', 'ઉત્પાદન-વિશિષ્ટ પેકેજિંગ વિગતો'])}</li>
-              <li>${icon('check_circle')}${translated(['Crop-focused enquiry links', 'फसल-आधारित पूछताछ लिंक', 'પાક-કેન્દ્રિત પૂછપરછ લિંક્સ'])}</li>
-              <li>${icon('check_circle')}${translated(['WhatsApp-ready enquiry messages', 'WhatsApp के लिए तैयार पूछताछ संदेश', 'WhatsApp માટે તૈયાર પૂછપરછ સંદેશ'])}</li>
-            </ul>
-            <div class="distribution-actions">${link('./products.html', ['Browse all products', 'सभी उत्पाद देखें', 'બધા ઉત્પાદનો જુઓ'], 'button primary')}${link('./contact.html', enquiry, 'button outline')}</div>
-          </div>
-          <div class="distribution-image">${photo(irrigationImage, 'Field irrigation supporting healthy crop growth', 'distribution-photo')}<div class="distribution-badge"><strong>47</strong><span>${translated(['products in one catalog', 'एक सूची में उत्पाद', 'એક સૂચિમાં ઉત્પાદનો'])}</span></div></div>
-        </div>
-      </section>
       <section class="section crop-section">
         ${photo(maizeImage, '', 'crop-overview-image')}
         <div class="wrap crop-overview">
-          <div class="crop-overview-content">
+          <div class="crop-overview-content" data-reveal>
             ${kicker(services)}
             <h2>${translated(['Start with your crop', 'अपनी फसल से शुरू करें', 'તમારા પાકથી શરૂઆત કરો'])}</h2>
             <p>${translated(['Tell us what you grow so we can help you find product information.', 'आप क्या उगाते हैं, हमें बताएँ ताकि हम उत्पाद की जानकारी ढूँढने में मदद कर सकें।', 'તમે શું ઉગાડો છો તે જણાવો જેથી અમે ઉત્પાદનની માહિતી શોધવામાં મદદ કરી શકીએ.'])}</p>

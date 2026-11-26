@@ -64,11 +64,53 @@ const carousel = document.querySelector('[data-carousel]');
 if (carousel) {
   const slides = [...carousel.querySelectorAll('[data-slide]')];
   const dots = [...carousel.querySelectorAll('[data-slide-to]')];
+  const videos = slides.map((slide) => slide.querySelector('[data-hero-video]'));
+  const motionButtons = [...carousel.querySelectorAll('[data-video-toggle]')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
+  let playbackChoice;
+  let inView = true;
+  let rotation;
+
+  const allowsMotion = () => playbackChoice ?? (!reducedMotion.matches && !navigator.connection?.saveData);
+
+  function syncVideo() {
+    const video = videos[current];
+    if (!video) return;
+    if (!allowsMotion() || document.hidden || !inView) {
+      video.pause();
+      return;
+    }
+    if (!video.hasAttribute('src')) {
+      video.src = video.canPlayType('video/mp4; codecs="avc1.4D401F"') ? video.dataset.heroVideo : video.dataset.heroWebm;
+    }
+    video.play().catch(() => {});
+  }
+
+  for (const video of videos.filter(Boolean)) {
+    video.addEventListener('playing', () => video.classList.add('has-frame'));
+    video.addEventListener('error', () => {
+      video.classList.remove('has-frame');
+      if (video.getAttribute('src') === video.dataset.heroVideo && video.canPlayType('video/webm; codecs="vp9"')) {
+        video.src = video.dataset.heroWebm;
+        if (video === videos[current]) syncVideo();
+      }
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const playbackObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.12;
+      syncVideo();
+      startRotation();
+    }, { threshold: 0.12 });
+    playbackObserver.observe(carousel);
+  }
 
   function showSlide(index) {
     const next = (index + slides.length) % slides.length;
     if (next === current) return;
+    videos[current]?.pause();
     slides[current].hidden = true;
     slides[current].classList.remove('is-entering');
     dots[current].setAttribute('aria-pressed', 'false');
@@ -76,10 +118,8 @@ if (carousel) {
     slides[next].hidden = false;
     dots[next].setAttribute('aria-pressed', 'true');
     current = next;
+    syncVideo();
   }
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let rotation;
 
   function stopRotation() {
     window.clearInterval(rotation);
@@ -88,13 +128,29 @@ if (carousel) {
 
   function startRotation() {
     stopRotation();
-    if (reducedMotion.matches || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
-    rotation = window.setInterval(() => showSlide(current + 1), 5000);
+    if (!allowsMotion() || !inView || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+    rotation = window.setInterval(() => showSlide(current + 1), 9000);
+  }
+
+  function syncMotion() {
+    const enabled = allowsMotion();
+    for (const button of motionButtons) {
+      button.querySelector('[data-video-play]').hidden = enabled;
+      button.querySelector('[data-video-pause]').hidden = !enabled;
+      button.hidden = false;
+    }
+    syncVideo();
+    startRotation();
   }
 
   carousel.addEventListener('click', (event) => {
     const button = event.target.closest('button');
     if (!button) return;
+    if (button.hasAttribute('data-video-toggle')) {
+      playbackChoice = !allowsMotion();
+      syncMotion();
+      return;
+    }
     if (button.hasAttribute('data-slide-to')) showSlide(Number(button.dataset.slideTo));
     if (button.hasAttribute('data-slide-change')) showSlide(current + Number(button.dataset.slideChange));
     startRotation();
@@ -111,21 +167,47 @@ if (carousel) {
   carousel.addEventListener('mouseleave', startRotation);
   carousel.addEventListener('focusin', stopRotation);
   carousel.addEventListener('focusout', startRotation);
-  document.addEventListener('visibilitychange', startRotation);
-  reducedMotion.addEventListener('change', startRotation);
-  startRotation();
+  document.addEventListener('visibilitychange', syncMotion);
+  reducedMotion.addEventListener('change', syncMotion);
+  syncMotion();
 }
 
-const storyPhotos = document.querySelectorAll('.section-about .story-image, .crop-overview-image');
-if (storyPhotos.length && 'IntersectionObserver' in window) {
+const revealItems = document.querySelectorAll('[data-reveal], .section-about .story-image, .crop-overview-image');
+if (revealItems.length && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add('is-revealed');
       observer.unobserve(entry.target);
     }
-  }, { threshold: 0.25 });
-  for (const photo of storyPhotos) observer.observe(photo);
+  }, { threshold: 0.18 });
+  for (const item of revealItems) observer.observe(item);
+}
+
+const featureSteps = [...document.querySelectorAll('[data-feature-step]')];
+if (featureSteps.length) {
+  const featurePhotos = [...document.querySelectorAll('[data-feature-photo]')];
+  let activeFeature = 0;
+  let featureFrame;
+
+  function updateFeature() {
+    featureFrame = undefined;
+    const midpoint = window.innerHeight * 0.48;
+    const firstBelow = featureSteps.findIndex((step) => step.getBoundingClientRect().bottom >= midpoint);
+    const index = firstBelow < 0 ? featureSteps.length - 1 : firstBelow;
+    if (index === activeFeature) return;
+    activeFeature = index;
+    featureSteps.forEach((item, currentIndex) => item.classList.toggle('is-current', index === currentIndex));
+    featurePhotos.forEach((item, currentIndex) => item.classList.toggle('is-current', index === currentIndex));
+  }
+
+  function scheduleFeatureUpdate() {
+    if (featureFrame === undefined) featureFrame = window.requestAnimationFrame(updateFeature);
+  }
+
+  window.addEventListener('scroll', scheduleFeatureUpdate, { passive: true });
+  window.addEventListener('resize', scheduleFeatureUpdate);
+  updateFeature();
 }
 
 const inventory = document.querySelector('[data-inventory]');

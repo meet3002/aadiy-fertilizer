@@ -26,6 +26,11 @@ Open the hosted HTTPS site on your phone. Its web app manifest and icons support
 
 ## Imagery
 
+The muted homepage banner videos use short excerpts from two clips downloaded from Pexels. [Pexels license](https://www.pexels.com/license/)
+
+- Aerial farm footage by Man patel. [Scenic Aerial View of Rural Fields at Sunrise](https://www.pexels.com/video/scenic-aerial-view-of-rural-fields-at-sunrise-34839709/)
+- Cornfield footage by Justin Stretch. [Sunlight over Corn Field](https://www.pexels.com/video/sunlight-over-corn-field-10051002/)
+
 The built-in image generator restored the supplied Landwirt mark for `dist/assets/landwirt-logo.png`. The prompt specified a faithful restoration of the green plant-shaped monogram, dark green leaves, and navy serif C, with blur and the gray background removed for a transparent logo.
 
 The built-in image generator produced the photographs in `dist/assets/field.jpg` and `dist/assets/seedling.jpg`.
