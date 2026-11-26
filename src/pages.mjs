@@ -1,4 +1,4 @@
-import { brandName, businessAddress, categories, categoryUrl, contactUrl, crops, email, productUrl } from './catalog.mjs';
+import { brandName, businessAddress, categories, categoryUrl, contactUrl, crops, email, productImages, productUrl, whatsappNumber } from './catalog.mjs';
 
 const home = ['Home', 'होम', 'હોમ'];
 const about = ['About Us', 'हमारे बारे में', 'અમારા વિશે'];
@@ -70,10 +70,12 @@ function header(base, active) {
         ${navItem('about', 'about-us.html', about)}
         ${navItem('services', 'services-details.html', services)}
         <div class="nav-products">
-          ${navItem('products', 'products.html', products)}
-          <details class="product-menu">
-            <summary ${aria(['Product categories', 'उत्पाद श्रेणियाँ', 'ઉત્પાદન શ્રેણીઓ'])}></summary>
-            <div class="product-dropdown">${categories.map((category) => link(base + categoryUrl(category), category.name)).join('')}</div>
+          <details class="product-menu${active === 'products' ? ' is-current' : ''}">
+            <summary>${translated(products)}</summary>
+            <div class="product-dropdown">
+              ${link(base + 'products.html', ['All products', 'सभी उत्पाद', 'બધા ઉત્પાદનો'])}
+              ${categories.map((category) => link(base + categoryUrl(category), category.name)).join('')}
+            </div>
           </details>
         </div>
         ${navItem('contact', 'contact.html', contact)}
@@ -194,22 +196,47 @@ function carousel() {
 }
 
 function categoryCards(base, highlight = false) {
-  const leading = categories.find(({ id }) => id === 'water-soluble');
-  const items = highlight ? [leading, ...categories.filter((category) => category !== leading)] : categories;
+  const featured = categories.slice(0, 8);
+  const leading = featured.find(({ id }) => id === 'bio-insecticides');
+  const items = highlight ? [leading, ...featured.filter((category) => category !== leading)] : categories;
   return `<div class="category-grid${highlight ? ' category-grid-featured' : ''}">
     ${items.map((category) => {
       const lead = highlight && category === leading;
-      const wide = highlight && category.id === 'biofertilizer';
-      return `<a class="category-card theme-${category.theme}${lead ? ' category-lead' : ''}${wide ? ' category-wide' : ''}" href="${base}${categoryUrl(category)}">${lead ? `\n        ${photo(base + irrigationImage, '', 'category-image')}` : ''}
-        <span class="category-icon">${icon(category.icon)}</span>
-        <h3>${translated(category.name)}</h3><p>${translated(category.description)}</p>
+      const wide = highlight && category.id === 'specialty-inputs';
+      const firstProduct = category.products[0];
+      const hasPhoto = Boolean(firstProduct && productImages[firstProduct.name]);
+      return `<a class="category-card theme-${category.theme}${lead ? ' category-lead' : ''}${wide ? ' category-wide' : ''}${hasPhoto ? ' has-category-photo' : ''}" href="${base}${categoryUrl(category)}">${lead ? `\n        ${photo(base + irrigationImage, '', 'category-image')}` : hasPhoto ? `\n        ${photo(`${base}assets/products/${category.id}-${firstProduct.id}.jpg`, '', 'category-product-image')}` : ''}
+        ${hasPhoto ? '' : `<span class="category-icon">${icon(category.icon)}</span>`}
+        <span class="category-copy"><h3>${translated(category.name)}</h3><p>${translated(category.description)}</p></span>
       </a>`;
-    }).join('')}
+    }).join('')} 
   </div>`;
 }
 
+function cropArtwork(id) {
+  const leaf = '<path d="M46 58C33 47 31 35 34 24c14 2 23 12 23 25M47 58c13-11 15-23 12-34-14 2-23 12-23 25" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  const drawings = {
+    groundnut: '<path d="M27 51c-7 7-3 19 8 20 6 1 8 8 17 5 11-4 13-17 5-23-7-6-12-10-12-17" fill="#e7bd72" stroke="currentColor" stroke-width="3"/><path d="M35 55l4 15M45 52l4 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
+    til: `${leaf}<path d="M57 24l7-12M64 34l11-8M63 42l13-2" stroke="currentColor" stroke-width="3"/><ellipse cx="63" cy="11" rx="4" ry="2.5" fill="#d7bd74"/><ellipse cx="76" cy="24" rx="4" ry="2.5" fill="#d7bd74"/><ellipse cx="77" cy="40" rx="4" ry="2.5" fill="#d7bd74"/>`,
+    castor: `${leaf}<path d="M25 65c8-16 28-16 39 0-8-4-13-2-18 8-5-10-11-12-21-8Z" fill="#b2c96d" stroke="currentColor" stroke-width="3"/><circle cx="35" cy="58" r="3" fill="currentColor"/><circle cx="54" cy="58" r="3" fill="currentColor"/>`,
+    bajra: `${leaf}<path d="M58 72V25" stroke="currentColor" stroke-width="4"/><g fill="#cfb35c" stroke="currentColor" stroke-width="2"><ellipse cx="52" cy="27" rx="4" ry="7"/><ellipse cx="64" cy="27" rx="4" ry="7"/><ellipse cx="52" cy="39" rx="4" ry="7"/><ellipse cx="64" cy="39" rx="4" ry="7"/></g>`,
+    cotton: '<path d="M48 72V45M47 55l-15-9M49 55l14-10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="currentColor" stroke-width="3"><circle cx="35" cy="38" r="13"/><circle cx="48" cy="31" r="14"/><circle cx="61" cy="39" r="13"/></g><path d="M34 50l7 8 6-7 6 8 9-9" fill="none" stroke="#789d4f" stroke-width="3"/>',
+    mag: `${leaf}<path d="M25 57c5-10 31-12 43 0-10 18-32 20-43 0Z" fill="#9dbd58" stroke="currentColor" stroke-width="3"/><g fill="#d8dd8e"><circle cx="35" cy="58" r="5"/><circle cx="47" cy="58" r="5"/><circle cx="59" cy="58" r="5"/></g>`,
+    udad: `${leaf}<path d="M24 61c17-13 34-12 45 1-17 16-33 14-45-1Z" fill="#544a3e" stroke="currentColor" stroke-width="3"/><g fill="#2e2923"><circle cx="34" cy="60" r="4"/><circle cx="45" cy="59" r="4"/><circle cx="57" cy="60" r="4"/></g>`,
+    chodi: `${leaf}<path d="M24 63c14-19 37-22 48-4-12 17-34 17-48 4Z" fill="#a9c66b" stroke="currentColor" stroke-width="3"/><path d="M30 63c12 4 25 3 37-4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="42" cy="62" r="3" fill="#e7d997"/>`,
+    tuver: `${leaf}<path d="M28 61c11-17 28-20 43-8-8 19-28 23-43 8Z" fill="#b6d177" stroke="currentColor" stroke-width="3"/><g fill="#e2bd54"><circle cx="38" cy="57" r="4"/><circle cx="49" cy="57" r="4"/><circle cx="60" cy="56" r="4"/></g>`,
+    wheat: '<path d="M44 74c7-22 10-39 8-58" fill="none" stroke="currentColor" stroke-width="4"/><g fill="#d8bd54" stroke="currentColor" stroke-width="2.5"><ellipse cx="47" cy="19" rx="5" ry="9" transform="rotate(-20 47 19)"/><ellipse cx="57" cy="27" rx="5" ry="9" transform="rotate(35 57 27)"/><ellipse cx="43" cy="34" rx="5" ry="9" transform="rotate(-25 43 34)"/><ellipse cx="55" cy="42" rx="5" ry="9" transform="rotate(38 55 42)"/><ellipse cx="39" cy="49" rx="5" ry="9" transform="rotate(-28 39 49)"/></g>',
+    chana: `${leaf}<g fill="#d7b45d" stroke="currentColor" stroke-width="3"><circle cx="37" cy="59" r="12"/><circle cx="52" cy="52" r="12"/><circle cx="60" cy="66" r="11"/></g><path d="M33 55l8 8M48 48l8 8M56 62l7 8" stroke="currentColor" stroke-width="2"/>`,
+    geera: `${leaf}<path d="M48 53l2 20M40 60l10-7 9 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><g fill="#b98f43"><ellipse cx="38" cy="61" rx="3" ry="7" transform="rotate(-45 38 61)"/><ellipse cx="50" cy="60" rx="3" ry="7"/><ellipse cx="61" cy="61" rx="3" ry="7" transform="rotate(45 61 61)"/><ellipse cx="43" cy="70" rx="3" ry="7" transform="rotate(-60 43 70)"/></g>`,
+    garlic: `${leaf}<path d="M48 31c-2 11-14 13-19 27-6 18 10 24 20 13 11 12 26 5 20-13-5-14-17-16-21-27Z" fill="#f5edda" stroke="currentColor" stroke-width="3"/><path d="M48 34v36M37 51c2 8 6 12 11 15M60 51c-2 8-6 12-11 15" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+    onion: `${leaf}<path d="M48 30c1 13-18 17-20 31-2 13 9 18 20 18s22-5 20-18c-2-14-19-18-20-31Z" fill="#d8aa78" stroke="currentColor" stroke-width="3"/><path d="M48 34c-8 10-14 23-12 35M48 34c8 10 14 23 12 35" fill="none" stroke="#a56b46" stroke-width="2.5"/>`,
+    'summer-groundnut': '<circle cx="18" cy="20" r="9" fill="#e7c35b" stroke="currentColor" stroke-width="3"/><path d="M28 55c-8 6-5 18 5 20 7 1 9 7 18 3 11-5 12-18 3-24-7-5-10-8-10-16" fill="#e7bd72" stroke="currentColor" stroke-width="3"/><path d="M36 59l4 11M45 56l4 12" stroke="currentColor" stroke-width="2.5"/>',
+  };
+  return `<span class="crop-illustration" aria-hidden="true"><svg viewBox="0 0 96 96" role="img"><circle cx="48" cy="48" r="43" fill="#edf4df"/>${drawings[id] ?? leaf}</svg></span>`;
+}
+
 function cropLinks(base) {
-  return `<div class="crop-grid">${crops.map(([id, ...name]) => link(`${base}services-details.html#${id}`, name, 'crop-link')).join('')}</div>`;
+  return `<div class="crop-grid">${crops.map(([id, ...name]) => `<a href="${base}services-details.html#${id}" class="crop-link">${cropArtwork(id)}${translated(name)}</a>`).join('')}</div>`;
 }
 
 function cta(base) {
@@ -236,6 +263,25 @@ export function homePage() {
           ${categoryCards('./', true)}
         </div>
       </section>
+      <section class="section home-capabilities">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>${kicker(['What we help with', 'हम किसमें मदद करते हैं', 'અમે શેમાં મદદ કરીએ છીએ'])}<h2>${translated(['Support for every stage of crop protection', 'फसल सुरक्षा के हर चरण के लिए सहायता', 'પાક સુરક્ષાના દરેક તબક્કા માટે સહાય'])}</h2></div>
+            <p>${translated(['Find practical product information across nutrition, crop protection and plant performance inputs.', 'पोषण, फसल सुरक्षा और पौध प्रदर्शन उत्पादों की व्यावहारिक जानकारी देखें।', 'પોષણ, પાક સુરક્ષા અને છોડ કામગીરી ઉત્પાદનોની વ્યવહારુ માહિતી જુઓ.'])}</p>
+          </div>
+          <div class="capability-grid">
+            <article class="capability-card">${icon('verified')}<h3>${translated(['Clear product information', 'स्पष्ट उत्पाद जानकारी', 'સ્પષ્ટ ઉત્પાદન માહિતી'])}</h3><p>${translated(['Browse formulation, packaging and listed specifications before making an enquiry.', 'पूछताछ से पहले फॉर्मूलेशन, पैकिंग और सूचीबद्ध विवरण देखें।', 'પૂછપરછ પહેલાં ફોર્મ્યુલેશન, પેકિંગ અને સૂચિબદ્ધ વિગતો જુઓ.'])}</p></article>
+            <article class="capability-card">${icon('agriculture')}<h3>${translated(['Choose for your crop', 'अपनी फसल के लिए चुनें', 'તમારા પાક માટે પસંદ કરો'])}</h3><p>${translated(['Start with one of 15 crop options and share the crop in your WhatsApp enquiry.', '15 फसल विकल्पों में से चुनें और WhatsApp पूछताछ में फसल का नाम भेजें।', '15 પાક વિકલ્પોમાંથી પસંદ કરો અને WhatsApp પૂછપરછમાં પાકનું નામ મોકલો.'])}</p></article>
+            <article class="capability-card">${icon('forum')}<h3>${translated(['Direct product support', 'सीधा उत्पाद समर्थन', 'સીધું ઉત્પાદન સહાય'])}</h3><p>${translated(['Ask about current labels, pack sizes, availability and suitable application guidance.', 'वर्तमान लेबल, पैक आकार, उपलब्धता और उपयोग मार्गदर्शन के बारे में पूछें।', 'હાલના લેબલ, પેક સાઇઝ, ઉપલબ્ધતા અને ઉપયોગ માર્ગદર્શન વિશે પૂછો.'])}</p></article>
+          </div>
+          <div class="home-numbers" aria-label="Catalog totals">
+            <div><strong>47</strong><span>${translated(['Products', 'उत्पाद', 'ઉત્પાદનો'])}</span></div>
+            <div><strong>8</strong><span>${translated(['Categories', 'श्रेणियाँ', 'શ્રેણીઓ'])}</span></div>
+            <div><strong>15</strong><span>${translated(['Crops', 'फसलें', 'પાકો'])}</span></div>
+            <div><strong>1</strong><span>${translated(['Direct enquiry route', 'सीधा पूछताछ मार्ग', 'સીધો પૂછપરછ માર્ગ'])}</span></div>
+          </div>
+        </div>
+      </section>
       <section class="section section-about">
         <div class="wrap story-grid">
           ${photo(seedlingImage, 'A grower inspecting a seedling in field soil', 'story-image')}
@@ -247,7 +293,24 @@ export function homePage() {
           </div>
         </div>
       </section>
-      <section class="section">
+      <section class="section home-distribution">
+        <div class="wrap distribution-grid">
+          <div class="distribution-copy">
+            ${kicker(['Growers & distributors', 'किसान और वितरक', 'ખેડૂત અને વિતરકો'])}
+            <h2>${translated(['Crop inputs, organized for quicker decisions', 'तेज़ निर्णय के लिए व्यवस्थित कृषि उत्पाद', 'ઝડપી નિર્ણય માટે સુવ્યવસ્થિત કૃષિ ઉત્પાદનો'])}</h2>
+            <p>${translated(['Use the product pages to compare grades, packaging and listed prices, then send a focused enquiry for the product or crop you need.', 'ग्रेड, पैकेजिंग और सूचीबद्ध कीमतों की तुलना करें, फिर ज़रूरी उत्पाद या फसल के लिए स्पष्ट पूछताछ भेजें।', 'ગ્રેડ, પેકેજિંગ અને સૂચિબદ્ધ કિંમતો સરખાવો, પછી જરૂરી ઉત્પાદન કે પાક માટે સ્પષ્ટ પૂછપરછ મોકલો.'])}</p>
+            <ul class="distribution-list">
+              <li>${icon('check_circle')}${translated(['Product-specific packaging details', 'उत्पाद-विशिष्ट पैकेजिंग विवरण', 'ઉત્પાદન-વિશિષ્ટ પેકેજિંગ વિગતો'])}</li>
+              <li>${icon('check_circle')}${translated(['Crop-focused enquiry links', 'फसल-आधारित पूछताछ लिंक', 'પાક-કેન્દ્રિત પૂછપરછ લિંક્સ'])}</li>
+              <li>${icon('check_circle')}${translated(['WhatsApp-ready enquiry messages', 'WhatsApp के लिए तैयार पूछताछ संदेश', 'WhatsApp માટે તૈયાર પૂછપરછ સંદેશ'])}</li>
+            </ul>
+            <div class="distribution-actions">${link('./products.html', ['Browse all products', 'सभी उत्पाद देखें', 'બધા ઉત્પાદનો જુઓ'], 'button primary')}${link('./contact.html', enquiry, 'button outline')}</div>
+          </div>
+          <div class="distribution-image">${photo(irrigationImage, 'Field irrigation supporting healthy crop growth', 'distribution-photo')}<div class="distribution-badge"><strong>47</strong><span>${translated(['products in one catalog', 'एक सूची में उत्पाद', 'એક સૂચિમાં ઉત્પાદનો'])}</span></div></div>
+        </div>
+      </section>
+      <section class="section crop-section">
+        ${photo(maizeImage, '', 'crop-overview-image')}
         <div class="wrap crop-overview">
           <div class="crop-overview-content">
             ${kicker(services)}
@@ -255,7 +318,6 @@ export function homePage() {
             <p>${translated(['Tell us what you grow so we can help you find product information.', 'आप क्या उगाते हैं, हमें बताएँ ताकि हम उत्पाद की जानकारी ढूँढने में मदद कर सकें।', 'તમે શું ઉગાડો છો તે જણાવો જેથી અમે ઉત્પાદનની માહિતી શોધવામાં મદદ કરી શકીએ.'])}</p>
             ${cropLinks('./')}
           </div>
-          ${photo(maizeImage, 'Rows of green maize plants in a field', 'crop-overview-image')}
         </div>
       </section>
       ${cta('./')}`,
@@ -275,9 +337,18 @@ function pageIntro(base, title, copy, trail = [], label) {
   </div></section>`;
 }
 
+function productArt(base, family, product, detail = false) {
+  const image = productImages[product.name]
+    ? `${base}assets/products/${family.id}-${product.id}.jpg`
+    : '';
+  return `<${detail ? 'div' : 'span'} class="product-art${detail ? ' detail-art' : ''}${image ? ' has-photo' : ''}" ${detail ? '' : 'aria-hidden="true"'}>
+    ${image ? `<img class="product-photo" src="${image}" alt="${detail ? escape(product.name) : ''}" ${detail ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : `<span class="product-glyph">${product.grade ? escape(product.grade) : icon(family.icon)}</span>`}
+  </${detail ? 'div' : 'span'}>`;
+}
+
 function productCard(base, family, product, search = false) {
   return `<a class="product-card theme-${family.theme}" href="${base + productUrl(family, product)}"${search ? ` data-search-item="${escape([product.name, product.grade, ...family.name].join(' '))}" data-family="${family.id}" hidden` : ''}>
-    <span class="product-art" aria-hidden="true"><span class="product-glyph">${product.grade ? escape(product.grade) : icon(family.icon)}</span></span>
+    ${productArt(base, family, product)}
     <span class="product-card-copy"><span class="product-family">${translated(family.name)}</span><strong>${escape(product.name)}</strong>
       <span class="product-view">${translated(['View product', 'उत्पाद देखें', 'ઉત્પાદન જુઓ'])}</span></span>
   </a>`;
@@ -289,10 +360,10 @@ export function catalogPage() {
     .map(({ id, name: [en, hi, gu] }) => `<option value="${id}" data-hi="${escape(hi)}" data-gu="${escape(gu)}">${escape(en)}</option>`)
     .join('');
   return layout({
-    title: 'Catalog Preview',
-    description: 'Browse sample fertilizer listings or contact Landwirt Crop Science about availability.',
+    title: 'Product Catalog',
+    description: 'Browse Landwirt Crop Science fertilizer and crop protection products, or contact us about availability.',
     active: 'products',
-    body: `${pageIntro('./', catalogLabel, ['Browse sample listings by category, product name or grade. Contact us for current availability.', 'श्रेणी, उत्पाद नाम या ग्रेड से नमूना उत्पाद खोजें। वर्तमान उपलब्धता के लिए संपर्क करें।', 'શ્રેણી, ઉત્પાદન નામ કે ગ્રેડથી નમૂનાનાં ઉત્પાદનો શોધો. હાલની ઉપલબ્ધતા માટે સંપર્ક કરો.'])}
+    body: `${pageIntro('./', ['Product catalog', 'उत्पाद सूची', 'ઉત્પાદન સૂચિ'], ['Browse fertilizer and crop protection products by category, product name or grade. Contact us for current availability.', 'श्रेणी, उत्पाद नाम या ग्रेड से उर्वरक और फसल सुरक्षा उत्पाद खोजें। वर्तमान उपलब्धता के लिए संपर्क करें।', 'શ્રેણી, ઉત્પાદન નામ કે ગ્રેડથી ખાતર અને પાક સુરક્ષા ઉત્પાદનો શોધો. હાલની ઉપલબ્ધતા માટે સંપર્ક કરો.'])}
       <section class="section inventory" data-inventory><div class="wrap">
         <div class="catalog-controls">
           <div>
@@ -344,7 +415,7 @@ export function productPage(family, product) {
     base,
     body: `${pageIntro(base, [product.name, product.name, product.name], null, [['products.html', catalogLabel], [categoryUrl(family), family.name]])}
       <section class="section"><div class="wrap detail-grid">
-        <div class="product-art detail-art theme-${family.theme}" aria-hidden="true"><span class="product-glyph">${product.grade ? escape(product.grade) : icon(family.icon)}</span></div>
+        ${productArt(base, family, product, true)}
         <div>
           ${kicker(family.name)}
           <h2>${translated(['Product information', 'उत्पाद की जानकारी', 'ઉત્પાદનની માહિતી'])}</h2>
@@ -368,7 +439,7 @@ export function aboutPage() {
       <section class="section"><div class="wrap story-grid">
         ${photo(seedlingImage, 'Hands checking a young crop plant', 'story-image')}
         <div class="story-content"><h2>${translated(['Explore the catalog', 'उत्पाद सूची देखें', 'ઉત્પાદન સૂચિ જુઓ'])}</h2>
-        <p>${translated(['Our catalog covers soil application fertilizers, water-soluble grades, liquid and suspension fertilizers, EDTA, mixed micronutrients, sulphur products, plant growth regulators and biofertilizers.', 'हमारी सूची में मृदा अनुप्रयोग उर्वरक, जल में घुलनशील ग्रेड, तरल और सस्पेंशन उर्वरक, ईडीटीए, मिश्रित सूक्ष्म पोषक तत्व, सल्फर उत्पाद, पौध वृद्धि नियामक और जैव उर्वरक शामिल हैं।', 'અમારી સૂચિમાં જમીનમાં આપવાના ખાતર, પાણીમાં દ્રાવ્ય ગ્રેડ, પ્રવાહી અને સસ્પેન્શન ખાતર, ઈડીટીએ, મિશ્ર સૂક્ષ્મ પોષક તત્ત્વો, સલ્ફર ઉત્પાદનો, છોડ વૃદ્ધિ નિયામકો અને જૈવિક ખાતર છે.'])}</p>
+        <p>${translated(['Our catalog covers crop nutrition products plus insecticides, fungicides, herbicides, plant growth inputs and specialty crop products.', 'हमारी सूची में फसल पोषण उत्पादों के साथ कीटनाशक, कवकनाशी, शाकनाशी, पौध वृद्धि उत्पाद और विशेष कृषि उत्पाद शामिल हैं।', 'અમારી સૂચિમાં પાક પોષણ ઉત્પાદનો સાથે જંતુનાશકો, ફૂગનાશકો, શાકનાશકો, છોડ વૃદ્ધિ ઉત્પાદનો અને વિશેષ કૃષિ ઉત્પાદનોનો સમાવેશ થાય છે.'])}</p>
         ${link('./products.html', allProducts, 'button outline')}</div>
       </div></section>${cta('./')}`,
   });
@@ -384,7 +455,7 @@ export function servicesPage() {
         <div class="section-heading"><div><h2>${translated(['Enquire by crop', 'फसल के अनुसार पूछताछ करें', 'પાક મુજબ પૂછપરછ કરો'])}</h2></div>
         <p>${translated(['Choose a crop to include it in your enquiry.', 'पूछताछ में शामिल करने के लिए फसल चुनें।', 'પૂછપરછમાં સામેલ કરવા માટે પાક પસંદ કરો.'])}</p></div>
         <div class="service-grid">${crops.map(([id, ...name]) => `<article class="service-card" id="${id}">
-          <span class="category-icon">${icon('spa')}</span><h3>${translated(name)}</h3>
+          ${cropArtwork(id)}<h3>${translated(name)}</h3>
           ${link('./' + contactUrl(null, name[0]), enquiry, 'button outline')}
         </article>`).join('')}</div>
       </div></section>${cta('./')}`,
@@ -401,16 +472,16 @@ export function contactPage() {
       <section class="section"><div class="wrap contact-grid">
         <div>
           <h2>${translated(['Send an enquiry', 'पूछताछ भेजें', 'પૂછપરછ મોકલો'])}</h2>
-          <p>${translated(['This form opens a draft in your email app for you to send.', 'यह फ़ॉर्म भेजने के लिए आपके ईमेल ऐप में एक ड्राफ़्ट खोलता है।', 'આ ફોર્મ મોકલવા માટે તમારી ઇમેઇલ ઍપમાં ડ્રાફ્ટ ખોલે છે.'])}</p>
-          <form id="enquiry-form" action="mailto:${email}" method="post" enctype="text/plain" data-recipient="${email}" data-subject="${brandName} enquiry">
+          <p>${translated(['This form opens WhatsApp with your message ready to send.', 'यह फ़ॉर्म आपके संदेश के साथ भेजने के लिए WhatsApp खोलता है।', 'આ ફોર્મ તમારો સંદેશ મોકલવા તૈયાર સાથે WhatsApp ખોલે છે.'])}</p>
+          <form id="enquiry-form" action="https://wa.me/${whatsappNumber}" method="get" data-whatsapp="${whatsappNumber}" data-subject="${brandName} enquiry">
             <div class="form-row">
               <label for="name">${translated(['Full name', 'पूरा नाम', 'પૂરું નામ'])}<input id="name" name="name" autocomplete="name" maxlength="120" required></label>
               <label for="phone">${translated(['Mobile number', 'मोबाइल नंबर', 'મોબાઇલ નંબર'])}<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="45" required></label>
             </div>
             <label for="email">${translated(['Email address', 'ईमेल पता', 'ઇમેઇલ સરનામું'])}<input id="email" name="email" type="email" autocomplete="email" maxlength="160" required></label>
             <label for="message">${translated(['Message', 'संदेश', 'સંદેશ'])}<textarea id="message" name="message" rows="5" maxlength="1500" required></textarea></label>
-            <button type="submit" class="button primary">${translated(['Open email draft', 'ईमेल ड्राफ़्ट खोलें', 'ઇમેઇલ ડ્રાફ્ટ ખોલો'])}</button>
-            <p class="form-status" role="status" hidden>${translated(['Your enquiry is ready in the email draft. Send it from your email app.', 'आपकी पूछताछ ईमेल ड्राफ़्ट में तैयार है। इसे अपने ईमेल ऐप से भेजें।', 'તમારી પૂછપરછ ઇમેઇલ ડ્રાફ્ટમાં તૈયાર છે. તેને તમારી ઇમેઇલ ઍપમાંથી મોકલો.'])}</p>
+            <button type="submit" class="button primary">${translated(['Send on WhatsApp', 'WhatsApp पर भेजें', 'WhatsApp પર મોકલો'])}</button>
+            <p class="form-status" role="status" hidden>${translated(['Your enquiry is ready in WhatsApp. Tap Send there to complete your enquiry.', 'आपकी पूछताछ WhatsApp में तैयार है। पूछताछ पूरी करने के लिए वहाँ भेजें टैप करें।', 'તમારી પૂછપરછ WhatsApp માં તૈયાર છે. પૂછપરછ પૂર્ણ કરવા માટે ત્યાં મોકલો ટૅપ કરો.'])}</p>
           </form>
         </div>
         <aside class="contact-info"><h2>${translated(['Contact information', 'संपर्क जानकारी', 'સંપર્ક માહિતી'])}</h2>

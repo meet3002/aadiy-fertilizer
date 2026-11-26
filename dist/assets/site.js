@@ -78,18 +78,42 @@ if (carousel) {
     current = next;
   }
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let rotation;
+
+  function stopRotation() {
+    window.clearInterval(rotation);
+    rotation = undefined;
+  }
+
+  function startRotation() {
+    stopRotation();
+    if (reducedMotion.matches || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+    rotation = window.setInterval(() => showSlide(current + 1), 5000);
+  }
+
   carousel.addEventListener('click', (event) => {
     const button = event.target.closest('button');
     if (!button) return;
     if (button.hasAttribute('data-slide-to')) showSlide(Number(button.dataset.slideTo));
     if (button.hasAttribute('data-slide-change')) showSlide(current + Number(button.dataset.slideChange));
+    startRotation();
   });
 
   carousel.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     showSlide(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    startRotation();
   });
+
+  carousel.addEventListener('mouseenter', stopRotation);
+  carousel.addEventListener('mouseleave', startRotation);
+  carousel.addEventListener('focusin', stopRotation);
+  carousel.addEventListener('focusout', startRotation);
+  document.addEventListener('visibilitychange', startRotation);
+  reducedMotion.addEventListener('change', startRotation);
+  startRotation();
 }
 
 const storyPhotos = document.querySelectorAll('.section-about .story-image, .crop-overview-image');
@@ -162,16 +186,18 @@ if (form) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const fields = new FormData(form);
-    const subject = product ? `${form.dataset.subject} — ${product.replace(/[\r\n]+/g, ' ')}` : form.dataset.subject;
+    const subject = product ? `${form.dataset.subject} - ${product.replace(/[\r\n]+/g, ' ')}` : form.dataset.subject;
     const body = [
+      subject,
+      '',
       `Name: ${fields.get('name')}`,
       `Phone: ${fields.get('phone')}`,
       `Email: ${fields.get('email')}`,
       '',
       fields.get('message'),
-    ].join('\r\n');
-    const mailto = `mailto:${form.dataset.recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    ].join('\n');
+    const whatsapp = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(body)}`;
     form.querySelector('[role="status"]').hidden = false;
-    window.location.href = mailto;
+    window.location.href = whatsapp;
   });
 }
