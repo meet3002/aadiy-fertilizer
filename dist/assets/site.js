@@ -68,8 +68,11 @@ if (carousel) {
 
   function showSlide(index) {
     const next = (index + slides.length) % slides.length;
+    if (next === current) return;
     slides[current].hidden = true;
+    slides[current].classList.remove('is-entering');
     dots[current].setAttribute('aria-pressed', 'false');
+    slides[next].classList.add('is-entering');
     slides[next].hidden = false;
     dots[next].setAttribute('aria-pressed', 'true');
     current = next;
@@ -89,9 +92,22 @@ if (carousel) {
   });
 }
 
+const storyPhotos = document.querySelectorAll('.section-about .story-image, .crop-overview-image');
+if (storyPhotos.length && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-revealed');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.25 });
+  for (const photo of storyPhotos) observer.observe(photo);
+}
+
 const inventory = document.querySelector('[data-inventory]');
 if (inventory) {
   const input = inventory.querySelector('[data-search]');
+  const categoryFilter = inventory.querySelector('[data-category-filter]');
   const browse = inventory.querySelector('[data-browse]');
   const results = inventory.querySelector('[data-results]');
   const noResults = inventory.querySelector('[data-no-results]');
@@ -103,22 +119,24 @@ if (inventory) {
     searchable: normalize(element.dataset.searchItem),
   }));
   const statusText = {
-    en: (count) => `${count} matching products`,
+    en: (count) => `${count} ${count === 1 ? 'product found' : 'products found'}`,
     hi: (count) => `${count} उत्पाद मिले`,
     gu: (count) => `${count} ઉત્પાદનો મળ્યાં`,
   };
 
   function search() {
     const query = normalize(input.value);
-    browse.hidden = Boolean(query);
-    results.hidden = !query;
+    const family = categoryFilter.value;
+    const active = Boolean(query || family);
+    browse.hidden = active;
+    results.hidden = !active;
     status.textContent = '';
-    if (!query) return;
+    if (!active) return;
 
-    const terms = query.split(' ');
+    const terms = query ? query.split(' ') : [];
     let count = 0;
     for (const { element, searchable } of entries) {
-      const match = terms.every((term) => searchable.includes(term));
+      const match = (!family || family === element.dataset.family) && terms.every((term) => searchable.includes(term));
       element.hidden = !match;
       if (match) count += 1;
     }
@@ -127,6 +145,7 @@ if (inventory) {
   }
 
   input.addEventListener('input', search);
+  categoryFilter.addEventListener('change', search);
   language.addEventListener('change', search);
   window.addEventListener('pageshow', search);
 }

@@ -32,5 +32,7 @@ The built-in image generator produced the photographs in `dist/assets/field.jpg`
 
 - Field photograph prompt. Original wide 3:2 editorial hero photograph for an agricultural fertilizer website in western India. Low drone view across green rows of young crops near Rajkot with golden sunrise at upper right and deep natural greens. Leave the left half in shadow for white text. No tractors, people, foreground buildings, text, logos, or watermarks.
 - Seedling photograph prompt. Original landscape 3:2 editorial photograph of a Gujarat grower’s hands checking a small crop seedling in dark soil, with a pinch of crumbly soil and crop rows out of focus. Use soft natural light. Keep faces, text, logos, packaging, and watermarks out of frame.
+- Irrigation photograph prompt for `dist/assets/irrigation.jpg`. Original 3:2 farm close-up from western India, with a drip irrigation line, water droplets on sunlit crop leaves, dark soil in the lower left, and expressive crops on the right. Use realistic documentary lighting with no text, logos, or packaging.
+- Maize photograph prompt for `dist/assets/maize.jpg`. Original 3:2 editorial photograph across a western Indian maize field at shoulder height, with close leaves, tassels, and a soft green horizon in late afternoon light. Compose it to work in both a landscape and a tall crop, with no people, buildings, text, or logos.
 
 Bundled font licenses are in `licenses/`.

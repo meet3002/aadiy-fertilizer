@@ -11,6 +11,8 @@ const catalogLabel = ['Catalog preview', 'उत्पाद सूची का
 const location = ['Paddhari, Gujarat, India', 'पडधरी, गुजरात, भारत', 'પડધરી, ગુજરાત, ભારત'];
 const fieldImage = 'assets/field.jpg';
 const seedlingImage = 'assets/seedling.jpg';
+const irrigationImage = 'assets/irrigation.jpg';
+const maizeImage = 'assets/maize.jpg';
 const logoImage = 'assets/landwirt-logo.png';
 
 export function escape(value) {
@@ -152,7 +154,7 @@ const slides = [
     label: ['Soil & root nutrition', 'मिट्टी और जड़ का पोषण', 'જમીન અને મૂળનું પોષણ'],
   },
   {
-    photo: fieldImage,
+    photo: irrigationImage,
     first: ['Find the right', 'सही उर्वरक', 'યોગ્ય ખાતર'],
     second: ['fertilizer grade.', 'ग्रेड खोजें।', 'ગ્રેડ શોધો.'],
     copy: ['Browse the product catalog or send us an enquiry about a particular grade, pack size or crop.',
@@ -163,8 +165,7 @@ const slides = [
 ];
 
 function carousel() {
-  const slideName = (index) => [`Slide ${index + 1}`, `स्लाइड ${index + 1}`, `સ્લાઇડ ${index + 1}`];
-  const controls = slides.map((_, index) => `<button class="hero-dot" type="button" data-slide-to="${index}" ${aria(slideName(index))} aria-pressed="${index === 0}"></button>`).join('');
+  const controls = slides.map((slide, index) => `<button class="hero-dot" type="button" data-slide-to="${index}" ${aria(slide.label)} aria-pressed="${index === 0}"><span class="hero-dot-label">${translated(slide.label)}</span></button>`).join('');
   return `<section class="hero" data-carousel ${aria(['Highlights', 'मुख्य जानकारी', 'મુખ્ય માહિતી'])} aria-roledescription="carousel">
     ${slides.map((slide, index) => {
       const titleTag = index === 0 ? 'h1' : 'h2';
@@ -192,12 +193,18 @@ function carousel() {
   </section>`;
 }
 
-function categoryCards(base) {
-  return `<div class="category-grid">
-    ${categories.map((category) => `<a class="category-card theme-${category.theme}" href="${base}${categoryUrl(category)}">
-      <span class="category-icon">${icon(category.icon)}</span>
-      <h3>${translated(category.name)}</h3><p>${translated(category.description)}</p>
-    </a>`).join('')}
+function categoryCards(base, highlight = false) {
+  const leading = categories.find(({ id }) => id === 'water-soluble');
+  const items = highlight ? [leading, ...categories.filter((category) => category !== leading)] : categories;
+  return `<div class="category-grid${highlight ? ' category-grid-featured' : ''}">
+    ${items.map((category) => {
+      const lead = highlight && category === leading;
+      const wide = highlight && category.id === 'biofertilizer';
+      return `<a class="category-card theme-${category.theme}${lead ? ' category-lead' : ''}${wide ? ' category-wide' : ''}" href="${base}${categoryUrl(category)}">${lead ? `\n        ${photo(base + irrigationImage, '', 'category-image')}` : ''}
+        <span class="category-icon">${icon(category.icon)}</span>
+        <h3>${translated(category.name)}</h3><p>${translated(category.description)}</p>
+      </a>`;
+    }).join('')}
   </div>`;
 }
 
@@ -226,7 +233,7 @@ export function homePage() {
             <div>${kicker(catalogLabel)}<h2>${translated(['Explore our fertilizer range', 'हमारे उर्वरक उत्पाद देखें', 'અમારા ખાતર ઉત્પાદનો જુઓ'])}</h2></div>
             <p>${translated(['Browse sample listings across eight fertilizer categories.', 'आठ उर्वरक श्रेणियों में नमूना उत्पाद देखें।', 'આઠ ખાતર શ્રેણીઓમાં નમૂનાનાં ઉત્પાદનો જુઓ.'])}</p>
           </div>
-          ${categoryCards('./')}
+          ${categoryCards('./', true)}
         </div>
       </section>
       <section class="section section-about">
@@ -241,10 +248,14 @@ export function homePage() {
         </div>
       </section>
       <section class="section">
-        <div class="wrap">
-          <div class="section-heading"><div>${kicker(services)}<h2>${translated(['Start with your crop', 'अपनी फसल से शुरू करें', 'તમારા પાકથી શરૂઆત કરો'])}</h2></div>
-          <p>${translated(['Tell us what you grow so we can help you find product information.', 'आप क्या उगाते हैं, हमें बताएँ ताकि हम उत्पाद की जानकारी ढूँढने में मदद कर सकें।', 'તમે શું ઉગાડો છો તે જણાવો જેથી અમે ઉત્પાદનની માહિતી શોધવામાં મદદ કરી શકીએ.'])}</p></div>
-          ${cropLinks('./')}
+        <div class="wrap crop-overview">
+          <div class="crop-overview-content">
+            ${kicker(services)}
+            <h2>${translated(['Start with your crop', 'अपनी फसल से शुरू करें', 'તમારા પાકથી શરૂઆત કરો'])}</h2>
+            <p>${translated(['Tell us what you grow so we can help you find product information.', 'आप क्या उगाते हैं, हमें बताएँ ताकि हम उत्पाद की जानकारी ढूँढने में मदद कर सकें।', 'તમે શું ઉગાડો છો તે જણાવો જેથી અમે ઉત્પાદનની માહિતી શોધવામાં મદદ કરી શકીએ.'])}</p>
+            ${cropLinks('./')}
+          </div>
+          ${photo(maizeImage, 'Rows of green maize plants in a field', 'crop-overview-image')}
         </div>
       </section>
       ${cta('./')}`,
@@ -265,7 +276,7 @@ function pageIntro(base, title, copy, trail = [], label) {
 }
 
 function productCard(base, family, product, search = false) {
-  return `<a class="product-card theme-${family.theme}" href="${base + productUrl(family, product)}"${search ? ` data-search-item="${escape([product.name, product.grade, ...family.name].join(' '))}" hidden` : ''}>
+  return `<a class="product-card theme-${family.theme}" href="${base + productUrl(family, product)}"${search ? ` data-search-item="${escape([product.name, product.grade, ...family.name].join(' '))}" data-family="${family.id}" hidden` : ''}>
     <span class="product-art" aria-hidden="true"><span class="product-glyph">${product.grade ? escape(product.grade) : icon(family.icon)}</span></span>
     <span class="product-card-copy"><span class="product-family">${translated(family.name)}</span><strong>${escape(product.name)}</strong>
       <span class="product-view">${translated(['View product', 'उत्पाद देखें', 'ઉત્પાદન જુઓ'])}</span></span>
@@ -274,21 +285,32 @@ function productCard(base, family, product, search = false) {
 
 export function catalogPage() {
   const search = ['Search by name, grade or category', 'नाम, ग्रेड या श्रेणी से खोजें', 'નામ, ગ્રેડ અથવા શ્રેણીથી શોધો'];
+  const categoryOptions = [{ id: '', name: ['All categories', 'सभी श्रेणियाँ', 'બધી શ્રેણીઓ'] }, ...categories]
+    .map(({ id, name: [en, hi, gu] }) => `<option value="${id}" data-hi="${escape(hi)}" data-gu="${escape(gu)}">${escape(en)}</option>`)
+    .join('');
   return layout({
     title: 'Catalog Preview',
     description: 'Browse sample fertilizer listings or contact Landwirt Crop Science about availability.',
     active: 'products',
     body: `${pageIntro('./', catalogLabel, ['Browse sample listings by category, product name or grade. Contact us for current availability.', 'श्रेणी, उत्पाद नाम या ग्रेड से नमूना उत्पाद खोजें। वर्तमान उपलब्धता के लिए संपर्क करें।', 'શ્રેણી, ઉત્પાદન નામ કે ગ્રેડથી નમૂનાનાં ઉત્પાદનો શોધો. હાલની ઉપલબ્ધતા માટે સંપર્ક કરો.'])}
       <section class="section inventory" data-inventory><div class="wrap">
-        <div class="catalog-search">
-          <label for="catalog-search">${translated(search)}</label>
-          <div class="search-control">${icon('search')}<input id="catalog-search" type="search" maxlength="100" autocomplete="off" data-search></div>
+        <div class="catalog-controls">
+          <div>
+            <label for="catalog-search">${translated(search)}</label>
+            <div class="search-control">${icon('search')}<input id="catalog-search" type="search" maxlength="100" autocomplete="off" data-search></div>
+          </div>
+          <div>
+            <label for="catalog-category">${translated(['Category', 'श्रेणी', 'શ્રેણી'])}</label>
+            <div class="catalog-select"><select id="catalog-category" data-category-filter>${categoryOptions}</select></div>
+          </div>
         </div>
-        <p class="sr-only" data-search-status role="status"></p>
         <div data-browse><h2 class="catalog-subtitle">${translated(['Browse categories', 'श्रेणियाँ देखें', 'શ્રેણીઓ જુઓ'])}</h2>${categoryCards('./')}</div>
         <div data-results hidden>
-          <h2 class="catalog-subtitle">${translated(['Search results', 'खोज परिणाम', 'શોધ પરિણામો'])}</h2>
-          <p data-no-results hidden>${translated(['No products match your search. Try another name or grade.', 'कोई उत्पाद नहीं मिला। दूसरा नाम या ग्रेड आज़माएँ।', 'કોઈ ઉત્પાદન મળ્યું નથી. બીજું નામ કે ગ્રેડ અજમાવો.'])}</p>
+          <div class="results-heading">
+            <h2 class="catalog-subtitle">${translated(['Matching products', 'मेल खाते उत्पाद', 'મેળ ખાતાં ઉત્પાદનો'])}</h2>
+            <p data-search-status role="status"></p>
+          </div>
+          <p data-no-results hidden>${translated(['Try a different product name, grade or category.', 'दूसरा उत्पाद नाम, ग्रेड या श्रेणी आज़माएँ।', 'બીજું ઉત્પાદન નામ, ગ્રેડ અથવા શ્રેણી અજમાવો.'])}</p>
           <div class="product-grid">${categories.flatMap((family) => family.products.map((product) => productCard('./', family, product, true))).join('')}</div>
         </div>
       </div></section>${cta('./')}`,
