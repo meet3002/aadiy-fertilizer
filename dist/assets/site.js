@@ -23,12 +23,12 @@ function setLanguage(locale) {
 }
 
 let preferredLanguage;
-try { preferredLanguage = localStorage.getItem('aadiy-language'); } catch {}
+try { preferredLanguage = localStorage.getItem('landwirt-language'); } catch {}
 if (preferredLanguage === 'hi' || preferredLanguage === 'gu') setLanguage(preferredLanguage);
 
 language.addEventListener('change', () => {
   setLanguage(language.value);
-  try { localStorage.setItem('aadiy-language', language.value); } catch {}
+  try { localStorage.setItem('landwirt-language', language.value); } catch {}
 });
 
 const nav = document.querySelector('#main-nav');
@@ -143,7 +143,7 @@ if (form) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const fields = new FormData(form);
-    const subject = product ? `Product enquiry — ${product.replace(/[\r\n]+/g, ' ')}` : 'Aadiy Fertilizer enquiry';
+    const subject = product ? `${form.dataset.subject} — ${product.replace(/[\r\n]+/g, ' ')}` : form.dataset.subject;
     const body = [
       `Name: ${fields.get('name')}`,
       `Phone: ${fields.get('phone')}`,

@@ -1,6 +1,6 @@
-# Aadiy Fertilizer catalog
+# Landwirt Crop Science
 
-A responsive fertilizer website with eight categories, 40 product listings, crop enquiries, and English, Hindi, and Gujarati navigation and page copy.
+A responsive crop science website with a sample fertilizer catalog, crop enquiries, and English, Hindi, and Gujarati navigation and page copy.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ Open http://127.0.0.1:4173/. You can also open `dist/index.html` directly or upl
 
 Edit the product and contact data in `src/catalog.mjs` and the page templates in `src/pages.mjs`. Run the build after either changes. Styles and browser interactions live in `dist/assets/`.
 
-The enquiry form prepares a draft addressed to `info@aadiyfertilizer.com`. Visitors send the draft through their email app. Product and crop links can populate the message.
+The enquiry form prepares a draft addressed to `landwritcropscience@gmail.com`, the email listed in the [company registration profile](https://www.indiafilings.com/search/landwirt-crop-science-llp-AAP-0720). Visitors send the draft through their email app. Product and crop links can populate the message.
 
 ## Imagery
 

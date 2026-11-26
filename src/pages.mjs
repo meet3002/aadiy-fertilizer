@@ -1,4 +1,4 @@
-import { categories, categoryUrl, contactUrl, crops, email, office, phone, phoneLink, plant, productUrl } from './catalog.mjs';
+import { brandName, categories, categoryUrl, contactUrl, crops, email, office, productUrl } from './catalog.mjs';
 
 const home = ['Home', 'होम', 'હોમ'];
 const about = ['About Us', 'हमारे बारे में', 'અમારા વિશે'];
@@ -7,8 +7,7 @@ const products = ['Products', 'उत्पाद', 'ઉત્પાદનો'];
 const contact = ['Contact', 'संपर्क', 'સંપર્ક'];
 const enquiry = ['Make an enquiry', 'पूछताछ करें', 'પૂછપરછ કરો'];
 const allProducts = ['Explore products', 'उत्पाद देखें', 'ઉત્પાદનો જુઓ'];
-const brandName = 'Aadiy Fertilizer';
-const catalogLabel = ['Product catalog', 'उत्पाद सूची', 'ઉત્પાદન સૂચિ'];
+const catalogLabel = ['Catalog preview', 'उत्पाद सूची का पूर्वावलोकन', 'ઉત્પાદન સૂચિનું પૂર્વાવલોકન'];
 const fieldImage = 'assets/field.jpg';
 const seedlingImage = 'assets/seedling.jpg';
 
@@ -30,7 +29,7 @@ const aria = (text) => `aria-label="${escape(text[0])}" data-aria-hi="${escape(t
 function brand(base) {
   return `<a class="brand" href="${base}index.html" aria-label="${brandName}">
     <span class="brand-mark" aria-hidden="true"><i></i><b></b><em></em></span>
-    <span class="brand-text"><strong>Aadiy</strong><small>Fertilizer</small></span>
+    <span class="brand-text"><strong>Landwirt</strong><small>Crop Science</small></span>
   </a>`;
 }
 
@@ -40,7 +39,7 @@ function header(base, active) {
   return `<a class="skip" href="#main">${translated(['Skip to content', 'सामग्री पर जाएँ', 'સામગ્રી પર જાઓ'])}</a>
   <div class="utility">
     <div class="wrap utility-inner">
-      <a href="mailto:${email}">${icon('mail')}${email}</a>
+      <a href="mailto:${email}">${icon('mail')}<span>${email}</span></a>
       <div class="utility-end">
         <span class="location">${icon('location_on')}${translated(['Rajkot, Gujarat, India', 'राजकोट, गुजरात, भारत', 'રાજકોટ, ગુજરાત, ભારત'])}</span>
         <label class="language">${icon('globe')}
@@ -93,7 +92,6 @@ function footer(base) {
         ${categories.slice(0, 4).map((category) => link(base + categoryUrl(category), category.name)).join('')}
       </div>
       <div class="footer-contact"><h2>${translated(['Get in touch', 'संपर्क करें', 'સંપર્ક કરો'])}</h2>
-        <a href="${phoneLink}">${icon('phone')}${phone}</a>
         <a href="mailto:${email}">${icon('mail')}${email}</a>
         <p>${icon('location_on')}${office}</p>
       </div>
@@ -209,7 +207,7 @@ function cta(base) {
 export function homePage() {
   return layout({
     title: 'Fertilizers & Crop Nutrition',
-    description: 'Browse soil application products, water-soluble fertilizers, micronutrients and more from Aadiy Fertilizer in Rajkot, Gujarat.',
+    description: 'Explore the fertilizer catalog preview and contact Landwirt Crop Science in Rajkot, Gujarat.',
     active: 'home',
     preload: true,
     body: `${carousel()}
@@ -217,7 +215,7 @@ export function homePage() {
         <div class="wrap">
           <div class="section-heading">
             <div>${kicker(catalogLabel)}<h2>${translated(['Explore our fertilizer range', 'हमारे उर्वरक उत्पाद देखें', 'અમારા ખાતર ઉત્પાદનો જુઓ'])}</h2></div>
-            <p>${translated(['Browse eight product categories for soil, roots and the growing crop.', 'मिट्टी, जड़ों और बढ़ती फसल के लिए आठ उत्पाद श्रेणियाँ देखें।', 'જમીન, મૂળ અને ઊગતા પાક માટે આઠ ઉત્પાદન શ્રેણીઓ જુઓ.'])}</p>
+            <p>${translated(['Browse sample listings across eight fertilizer categories.', 'आठ उर्वरक श्रेणियों में नमूना उत्पाद देखें।', 'આઠ ખાતર શ્રેણીઓમાં નમૂનાનાં ઉત્પાદનો જુઓ.'])}</p>
           </div>
           ${categoryCards('./')}
         </div>
@@ -226,9 +224,9 @@ export function homePage() {
         <div class="wrap story-grid">
           ${photo(seedlingImage, 'A grower inspecting a seedling in field soil', 'story-image')}
           <div class="story-content">
-            ${kicker(['About Aadiy Fertilizer', 'आदिय फर्टिलाइज़र के बारे में', 'આદિય ફર્ટિલાઇઝર વિશે'])}
+            ${kicker(about)}
             <h2>${translated(['Crop nutrition from Rajkot', 'राजकोट से फसल पोषण', 'રાજકોટથી પાક પોષણ'])}</h2>
-            <p>${translated(['Aadiy Fertilizer supplies growers and distributors with soil application products, water-soluble grades, liquid fertilizers and micronutrients.', 'आदिय फर्टिलाइज़र किसानों और वितरकों को मिट्टी में देने वाले उत्पाद, जल में घुलनशील ग्रेड, तरल उर्वरक और सूक्ष्म पोषक तत्व उपलब्ध कराता है।', 'આદિય ફર્ટિલાઇઝર ખેડૂતો અને વિતરકોને જમીનમાં આપવાના ઉત્પાદનો, પાણીમાં દ્રાવ્ય ગ્રેડ, પ્રવાહી ખાતર અને સૂક્ષ્મ પોષક તત્ત્વો પૂરા પાડે છે.'])}</p>
+            <p>${translated(['Landwirt Crop Science is based in Rajkot, Gujarat. Use the catalog to explore fertilizer types and enquire about availability.', 'लैंडविर्ट क्रॉप साइंस राजकोट, गुजरात में स्थित है। उर्वरकों के प्रकार देखें और उपलब्धता के बारे में पूछें।', 'લેન્ડવિર્ટ ક્રોપ સાયન્સ રાજકોટ, ગુજરાતમાં સ્થિત છે. ખાતરના પ્રકારો જુઓ અને ઉપલબ્ધતા વિશે પૂછપરછ કરો.'])}</p>
             ${link('./about-us.html', about, 'button outline')}
           </div>
         </div>
@@ -268,10 +266,10 @@ function productCard(base, family, product, search = false) {
 export function catalogPage() {
   const search = ['Search by name, grade or category', 'नाम, ग्रेड या श्रेणी से खोजें', 'નામ, ગ્રેડ અથવા શ્રેણીથી શોધો'];
   return layout({
-    title: 'Product Catalog',
-    description: 'Search the Aadiy Fertilizer product catalog or browse all eight fertilizer categories.',
+    title: 'Catalog Preview',
+    description: 'Browse sample fertilizer listings or contact Landwirt Crop Science about availability.',
     active: 'products',
-    body: `${pageIntro('./', catalogLabel, ['Find a fertilizer by category, product name or grade.', 'श्रेणी, उत्पाद नाम या ग्रेड के आधार पर उर्वरक खोजें।', 'શ્રેણી, ઉત્પાદન નામ કે ગ્રેડ દ્વારા ખાતર શોધો.'])}
+    body: `${pageIntro('./', catalogLabel, ['Browse sample listings by category, product name or grade. Contact us for current availability.', 'श्रेणी, उत्पाद नाम या ग्रेड से नमूना उत्पाद खोजें। वर्तमान उपलब्धता के लिए संपर्क करें।', 'શ્રેણી, ઉત્પાદન નામ કે ગ્રેડથી નમૂનાનાં ઉત્પાદનો શોધો. હાલની ઉપલબ્ધતા માટે સંપર્ક કરો.'])}
       <section class="section inventory" data-inventory><div class="wrap">
         <div class="catalog-search">
           <label for="catalog-search">${translated(search)}</label>
@@ -310,7 +308,7 @@ export function productPage(family, product) {
   const related = family.products.filter((entry) => entry.id !== product.id).slice(0, 4);
   return layout({
     title: product.name,
-    description: `${product.name} in the ${family.name[0]} range. Ask Aadiy Fertilizer about specifications and availability.`,
+    description: `${product.name} in the ${family.name[0]} catalog preview. Contact Landwirt Crop Science about availability.`,
     active: 'products',
     base,
     body: `${pageIntro(base, [product.name, product.name, product.name], null, [['products.html', catalogLabel], [categoryUrl(family), family.name]])}
@@ -333,12 +331,12 @@ export function productPage(family, product) {
 export function aboutPage() {
   return layout({
     title: 'About Us',
-    description: 'Learn about Aadiy Fertilizer and its range of crop nutrition products based in Rajkot, Gujarat.',
+    description: 'Learn about Landwirt Crop Science, a crop inputs supplier based in Rajkot, Gujarat.',
     active: 'about',
-    body: `${pageIntro('./', about, ['A fertilizer supplier based in Rajkot, Gujarat.', 'राजकोट, गुजरात में स्थित उर्वरक आपूर्तिकर्ता।', 'રાજકોટ, ગુજરાત સ્થિત ખાતર સપ્લાયર.'])}
+    body: `${pageIntro('./', about, ['A crop inputs supplier based in Rajkot, Gujarat.', 'राजकोट, गुजरात में स्थित कृषि सामग्री आपूर्तिकर्ता।', 'રાજકોટ, ગુજરાત સ્થિત ખેતીની સામગ્રીના સપ્લાયર.'])}
       <section class="section"><div class="wrap story-grid">
         ${photo(seedlingImage, 'Hands checking a young crop plant', 'story-image')}
-        <div class="story-content"><h2>${translated(['What we supply', 'हम क्या उपलब्ध कराते हैं', 'અમે શું પૂરું પાડીએ છીએ'])}</h2>
+        <div class="story-content"><h2>${translated(['Explore the catalog', 'उत्पाद सूची देखें', 'ઉત્પાદન સૂચિ જુઓ'])}</h2>
         <p>${translated(['Our catalog covers soil application fertilizers, water-soluble grades, liquid and suspension fertilizers, EDTA, mixed micronutrients, sulphur products, plant growth regulators and biofertilizers.', 'हमारी सूची में मृदा अनुप्रयोग उर्वरक, जल में घुलनशील ग्रेड, तरल और सस्पेंशन उर्वरक, ईडीटीए, मिश्रित सूक्ष्म पोषक तत्व, सल्फर उत्पाद, पौध वृद्धि नियामक और जैव उर्वरक शामिल हैं।', 'અમારી સૂચિમાં જમીનમાં આપવાના ખાતર, પાણીમાં દ્રાવ્ય ગ્રેડ, પ્રવાહી અને સસ્પેન્શન ખાતર, ઈડીટીએ, મિશ્ર સૂક્ષ્મ પોષક તત્ત્વો, સલ્ફર ઉત્પાદનો, છોડ વૃદ્ધિ નિયામકો અને જૈવિક ખાતર છે.'])}</p>
         ${link('./products.html', allProducts, 'button outline')}</div>
       </div></section>${cta('./')}`,
@@ -366,14 +364,14 @@ export function contactPage() {
   const address = (label, value) => `<div>${icon('location_on')}<div><dt>${translated(label)}</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(value)}" target="_blank" rel="noopener noreferrer">${escape(value)}</a></dd></div></div>`;
   return layout({
     title: 'Contact',
-    description: 'Contact Aadiy Fertilizer in Rajkot. Prepare a product, grade, or distributor enquiry.',
+    description: 'Contact Landwirt Crop Science in Rajkot. Prepare a product, grade, or distributor enquiry.',
     active: 'contact',
     body: `${pageIntro('./', contact, ['Reach our Rajkot team for product and distribution enquiries.', 'उत्पाद और वितरण संबंधी पूछताछ के लिए हमारी राजकोट टीम से संपर्क करें।', 'ઉત્પાદન અને વિતરણ અંગેની પૂછપરછ માટે અમારી રાજકોટ ટીમનો સંપર્ક કરો.'])}
       <section class="section"><div class="wrap contact-grid">
         <div>
           <h2>${translated(['Send an enquiry', 'पूछताछ भेजें', 'પૂછપરછ મોકલો'])}</h2>
           <p>${translated(['This form opens a draft in your email app for you to send.', 'यह फ़ॉर्म भेजने के लिए आपके ईमेल ऐप में एक ड्राफ़्ट खोलता है।', 'આ ફોર્મ મોકલવા માટે તમારી ઇમેઇલ ઍપમાં ડ્રાફ્ટ ખોલે છે.'])}</p>
-          <form id="enquiry-form" action="mailto:${email}" method="post" enctype="text/plain" data-recipient="${email}">
+          <form id="enquiry-form" action="mailto:${email}" method="post" enctype="text/plain" data-recipient="${email}" data-subject="${brandName} enquiry">
             <div class="form-row">
               <label for="name">${translated(['Full name', 'पूरा नाम', 'પૂરું નામ'])}<input id="name" name="name" autocomplete="name" maxlength="120" required></label>
               <label for="phone">${translated(['Mobile number', 'मोबाइल नंबर', 'મોબાઇલ નંબર'])}<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="45" required></label>
@@ -386,10 +384,8 @@ export function contactPage() {
         </div>
         <aside class="contact-info"><h2>${translated(['Contact information', 'संपर्क जानकारी', 'સંપર્ક માહિતી'])}</h2>
           <dl>
-            <div>${icon('phone')}<div><dt>${translated(['Phone', 'फ़ोन', 'ફોન'])}</dt><dd><a href="${phoneLink}">${phone}</a></dd></div></div>
             <div>${icon('mail')}<div><dt>${translated(['Email', 'ईमेल', 'ઇમેઇલ'])}</dt><dd><a href="mailto:${email}">${email}</a></dd></div></div>
-            ${address(['Office address', 'कार्यालय का पता', 'ઓફિસનું સરનામું'], office)}
-            ${address(['Plant address', 'संयंत्र का पता', 'પ્લાન્ટનું સરનામું'], plant)}
+            ${address(['Registered office', 'पंजीकृत कार्यालय', 'નોંધાયેલ કાર્યાલય'], office)}
           </dl>
         </aside>
       </div></section>`,

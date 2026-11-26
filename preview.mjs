@@ -40,5 +40,5 @@ const server = createServer(async (request, response) => {
   }
 });
 
-const port = Number(process.env.AADIY_PREVIEW_PORT ?? 4173);
+const port = Number(process.env.LANDWIRT_PREVIEW_PORT ?? 4173);
 server.listen(port, '127.0.0.1', () => console.log(`Local preview http://127.0.0.1:${port}/`));

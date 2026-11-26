@@ -77,8 +77,10 @@ main:focus { outline: none; }
 .utility { color: #f1f7ed; background: var(--forest); }
 .utility-inner, .utility-end, .utility-inner > a, .location, .language { display: flex; align-items: center; gap: .55rem; }
 .utility-inner { min-height: 41px; justify-content: space-between; font-size: .875rem; font-weight: 500; }
+.utility-inner > a { min-width: 0; }
 .utility-inner > a:hover { text-decoration: underline; }
-.utility-end { gap: 1.35rem; }
+.utility-inner > a > span:last-child { overflow-wrap: anywhere; }
+.utility-end { flex: none; gap: 1.35rem; }
 .utility .icon { color: #d5ed99; font-size: 1.08rem; }
 .language { position: relative; padding-left: 1.25rem; border-left: 1px solid #ffffff35; gap: .25rem; }
 .language::after, .product-menu summary::after {

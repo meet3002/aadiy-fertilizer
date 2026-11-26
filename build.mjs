@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { categories, categoryUrl, productUrl } from './src/catalog.mjs';
+import { brandName, categories, categoryUrl, productUrl } from './src/catalog.mjs';
 import { aboutPage, catalogPage, categoryPage, contactPage, escape, homePage, productPage, servicesPage } from './src/pages.mjs';
 
 const dist = fileURLToPath(new URL('./dist/', import.meta.url));
@@ -20,11 +20,11 @@ function alias(target) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aadiy Fertilizer</title>
+  <title>${brandName}</title>
   <meta http-equiv="refresh" content="0; url=${href}">
   <link rel="canonical" href="${href}">
 </head>
-<body><a href="${href}">Continue to Aadiy Fertilizer</a></body>
+<body><a href="${href}">Continue to ${brandName}</a></body>
 </html>
 `;
 }

@@ -1,8 +1,6 @@
-export const email = 'info@aadiyfertilizer.com';
-export const phone = '+91 99989 77036';
-export const phoneLink = 'tel:+919998977036';
-export const office = 'Office 203, Nakshatra 7, Raiya Road, Rajkot, Gujarat 360005';
-export const plant = 'Plot 8, opposite The Black Stone Hotel, Sokhada, Rajkot, Gujarat 360003';
+export const brandName = 'Landwirt Crop Science';
+export const email = 'landwritcropscience@gmail.com';
+export const office = 'Block 83, Parimal Society, Randal Krupa, behind Akashvani Quarters, University Road, Rajkot, Gujarat 360005';
 
 const item = (id, name, grade = '', specs = {}) => ({ id, name, grade, specs });
 const category = (id, legacy, icon, theme, name, description, products) =>
@@ -12,9 +10,9 @@ export const categories = [
   category('soil-application', 'SOILAPPLICATION.html', 'grass', 'olive',
     ['Soil Application', 'मृदा अनुप्रयोग', 'જમીન માટેનાં ખાતર'],
     ['Zinc and sulphur products for soil application.', 'मिट्टी में देने के लिए जिंक और सल्फर उत्पाद।', 'જમીનમાં આપવા માટે ઝિંક અને સલ્ફર ઉત્પાદનો.'], [
-      item('aadiy-suvarn-zinc', 'Aadiy Suvarn Zinc', 'Zn 5%', { Zinc: '5%', Iron: '2%', Manganese: '0.5%', Copper: '0.2%', Boron: '0.5%' }),
+      item('zinc-5-blend', 'Zinc 5% Micronutrient Blend', 'Zn 5%', { Zinc: '5%', Iron: '2%', Manganese: '0.5%', Copper: '0.2%', Boron: '0.5%' }),
       item('sulphur-fada', 'Sulphur 90% Fada', 'S 90%'),
-      item('aadiy-s-90', 'Aadiy S-90', 'S 90%', { Sulphur: '90% minimum' }),
+      item('sulphur-90', 'Sulphur 90%', 'S 90%', { Sulphur: '90% minimum' }),
     ]),
   category('water-soluble', 'Water Soluble Fertilizer.html', 'water_drop', 'blue',
     ['100% Water Soluble Fertilizer', '100% जल में घुलनशील उर्वरक', '100% પાણીમાં દ્રાવ્ય ખાતર'],
