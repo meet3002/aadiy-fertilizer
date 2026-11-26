@@ -11,6 +11,7 @@ const catalogLabel = ['Catalog preview', 'उत्पाद सूची का
 const location = ['Paddhari, Gujarat, India', 'पडधरी, गुजरात, भारत', 'પડધરી, ગુજરાત, ભારત'];
 const fieldImage = 'assets/field.jpg';
 const seedlingImage = 'assets/seedling.jpg';
+const logoImage = 'assets/landwirt-logo.png';
 
 export function escape(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -29,7 +30,7 @@ const aria = (text) => `aria-label="${escape(text[0])}" data-aria-hi="${escape(t
 
 function brand(base) {
   return `<a class="brand" href="${base}index.html" aria-label="${brandName}">
-    <span class="brand-mark" aria-hidden="true"><i></i><b></b><em></em></span>
+    <img class="brand-logo" src="${base}${logoImage}" width="52" height="52" alt="">
     <span class="brand-text"><strong>Landwirt</strong><small>Crop Science</small></span>
   </a>`;
 }
@@ -110,7 +111,7 @@ export function layout({ title, description, active, body, base = './', preload 
   <title>${escape(title)} | ${brandName}</title>
   <meta name="description" content="${escape(description)}">
   <meta name="theme-color" content="#12392a">
-  <link rel="icon" href="${base}assets/favicon.png" type="image/png">
+  <link rel="icon" href="${base}${logoImage}" type="image/png" sizes="192x192">
   <link rel="stylesheet" href="${base}assets/styles.css">
   ${preload ? `<link rel="preload" as="image" href="${base}${fieldImage}">` : ''}
   <script src="${base}assets/site.js" defer></script>

@@ -94,11 +94,8 @@ main:focus { outline: none; }
 .site-header { position: relative; z-index: 5; background: #fdfefb; border-bottom: 1px solid #e8ede4; }
 .header-inner { min-height: 79px; display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; }
 .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .67rem; }
-.brand-mark { display: block; width: 43px; height: 43px; border-radius: 11px; background: var(--forest); position: relative; }
-.brand-mark i, .brand-mark b, .brand-mark em { position: absolute; background: var(--leaf); }
-.brand-mark i { width: 12px; height: 15px; inset: 12px auto auto 9px; border-radius: 0 11px 0 11px; transform: rotate(-9deg); }
-.brand-mark b { width: 12px; height: 17px; inset: 8px 8px auto auto; border-radius: 11px 0 11px 0; transform: rotate(9deg); }
-.brand-mark em { width: 2px; height: 12px; left: 21px; bottom: 7px; border-radius: 2px; }
+.brand-logo { display: block; width: 52px; height: 52px; flex: 0 0 52px; padding: 3px; object-fit: contain; }
+.site-footer .brand-logo { background: var(--white); border-radius: 8px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; transform: translateY(-1px); }
 .brand-text strong { font-family: var(--display); font-weight: 600; letter-spacing: -.065em; font-size: 1.9rem; }
 .brand-text small { letter-spacing: .12em; margin-top: .18rem; text-transform: uppercase; font-size: .7rem; font-weight: 700; }

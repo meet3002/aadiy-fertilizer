@@ -19,6 +19,8 @@ The enquiry form prepares a draft addressed to `landwritcropscience@gmail.com`, 
 
 ## Imagery
 
+The built-in image generator restored the supplied Landwirt mark for `dist/assets/landwirt-logo.png`. The prompt specified a faithful restoration of the green plant-shaped monogram, dark green leaves, and navy serif C, with blur and the gray background removed for a transparent logo.
+
 The built-in image generator produced the photographs in `dist/assets/field.jpg` and `dist/assets/seedling.jpg`.
 
 - Field photograph prompt. Original wide 3:2 editorial hero photograph for an agricultural fertilizer website in western India. Low drone view across green rows of young crops near Rajkot with golden sunrise at upper right and deep natural greens. Leave the left half in shadow for white text. No tractors, people, foreground buildings, text, logos, or watermarks.
