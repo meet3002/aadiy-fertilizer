@@ -17,6 +17,13 @@ Edit the product and contact data in `src/catalog.mjs` and the page templates in
 
 The enquiry form prepares a draft addressed to `landwritcropscience@gmail.com`, the email listed in the [company registration profile](https://www.indiafilings.com/search/landwirt-crop-science-llp-AAP-0720). Visitors send the draft through their email app. Product and crop links can populate the message.
 
+## Mobile
+
+Open the hosted HTTPS site on your phone. Its web app manifest and icons support adding Landwirt to the home screen.
+
+- In Android Chrome, open **More**, then choose **Install and create shortcut** or **Install app**. [Chrome Help](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid)
+- On iPhone, open **Share** in Safari and choose **Add to Home Screen**. Turn on **Open as Web App** if shown, then tap **Add**. [Apple Support](https://support.apple.com/en-lb/guide/iphone/iphea86e5236/ios)
+
 ## Imagery
 
 The built-in image generator restored the supplied Landwirt mark for `dist/assets/landwirt-logo.png`. The prompt specified a faithful restoration of the green plant-shaped monogram, dark green leaves, and navy serif C, with blur and the gray background removed for a transparent logo.

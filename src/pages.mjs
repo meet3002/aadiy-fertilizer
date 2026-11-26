@@ -111,10 +111,12 @@ export function layout({ title, description, active, body, base = './', preload 
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${escape(title)} | ${brandName}</title>
   <meta name="description" content="${escape(description)}">
   <meta name="theme-color" content="#12392a">
+  <link rel="manifest" href="${base}app.webmanifest" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="${base}assets/app-icon-180.png" sizes="180x180">
   <link rel="icon" href="${base}${logoImage}" type="image/png" sizes="192x192">
   <script src="${base}assets/theme.js"></script>
   <link rel="stylesheet" href="${base}assets/styles.css">
