@@ -1,0 +1,158 @@
+document.documentElement.classList.add('has-js');
+
+const language = document.querySelector('#language');
+const translatedText = [...document.querySelectorAll('[data-hi][data-gu]')].map((element) => ({
+  element,
+  en: element.textContent,
+}));
+const translatedLabels = [...document.querySelectorAll('[data-aria-hi][data-aria-gu]')].map((element) => ({
+  element,
+  en: element.getAttribute('aria-label'),
+}));
+
+function setLanguage(locale) {
+  document.documentElement.lang = locale;
+  language.value = locale;
+  for (const { element, en } of translatedText) {
+    element.textContent = locale === 'en' ? en : element.dataset[locale];
+  }
+  for (const { element, en } of translatedLabels) {
+    const translation = locale === 'hi' ? element.dataset.ariaHi : element.dataset.ariaGu;
+    element.setAttribute('aria-label', locale === 'en' ? en : translation);
+  }
+}
+
+let preferredLanguage;
+try { preferredLanguage = localStorage.getItem('aadiy-language'); } catch {}
+if (preferredLanguage === 'hi' || preferredLanguage === 'gu') setLanguage(preferredLanguage);
+
+language.addEventListener('change', () => {
+  setLanguage(language.value);
+  try { localStorage.setItem('aadiy-language', language.value); } catch {}
+});
+
+const nav = document.querySelector('#main-nav');
+const menuToggle = document.querySelector('.menu-toggle');
+const productMenu = document.querySelector('.product-menu');
+
+function setMobileMenu(open) {
+  nav.classList.toggle('is-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.querySelector('.icon').textContent = open ? 'close' : 'menu';
+}
+
+menuToggle.addEventListener('click', () => {
+  setMobileMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+});
+
+document.addEventListener('click', (event) => {
+  if (productMenu.open && !productMenu.contains(event.target)) productMenu.open = false;
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  if (productMenu.open) {
+    productMenu.open = false;
+    productMenu.querySelector('summary').focus();
+  } else if (nav.classList.contains('is-open')) {
+    setMobileMenu(false);
+    menuToggle.focus();
+  }
+});
+
+const carousel = document.querySelector('[data-carousel]');
+if (carousel) {
+  const slides = [...carousel.querySelectorAll('[data-slide]')];
+  const dots = [...carousel.querySelectorAll('[data-slide-to]')];
+  let current = 0;
+
+  function showSlide(index) {
+    const next = (index + slides.length) % slides.length;
+    slides[current].hidden = true;
+    dots[current].setAttribute('aria-pressed', 'false');
+    slides[next].hidden = false;
+    dots[next].setAttribute('aria-pressed', 'true');
+    current = next;
+  }
+
+  carousel.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.hasAttribute('data-slide-to')) showSlide(Number(button.dataset.slideTo));
+    if (button.hasAttribute('data-slide-change')) showSlide(current + Number(button.dataset.slideChange));
+  });
+
+  carousel.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showSlide(current + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+}
+
+const inventory = document.querySelector('[data-inventory]');
+if (inventory) {
+  const input = inventory.querySelector('[data-search]');
+  const browse = inventory.querySelector('[data-browse]');
+  const results = inventory.querySelector('[data-results]');
+  const noResults = inventory.querySelector('[data-no-results]');
+  const status = inventory.querySelector('[data-search-status]');
+  const normalize = (text) => text.normalize('NFKC').toLowerCase().replaceAll('.', '')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+  const entries = [...inventory.querySelectorAll('[data-search-item]')].map((element) => ({
+    element,
+    searchable: normalize(element.dataset.searchItem),
+  }));
+  const statusText = {
+    en: (count) => `${count} matching products`,
+    hi: (count) => `${count} उत्पाद मिले`,
+    gu: (count) => `${count} ઉત્પાદનો મળ્યાં`,
+  };
+
+  function search() {
+    const query = normalize(input.value);
+    browse.hidden = Boolean(query);
+    results.hidden = !query;
+    status.textContent = '';
+    if (!query) return;
+
+    const terms = query.split(' ');
+    let count = 0;
+    for (const { element, searchable } of entries) {
+      const match = terms.every((term) => searchable.includes(term));
+      element.hidden = !match;
+      if (match) count += 1;
+    }
+    noResults.hidden = count > 0;
+    status.textContent = statusText[document.documentElement.lang](count);
+  }
+
+  input.addEventListener('input', search);
+  language.addEventListener('change', search);
+  window.addEventListener('pageshow', search);
+}
+
+const form = document.querySelector('#enquiry-form');
+if (form) {
+  const message = form.elements.message;
+  const params = new URLSearchParams(window.location.search);
+  const product = params.get('product')?.trim().slice(0, 100);
+  const crop = params.get('crop')?.trim().slice(0, 100);
+  const context = [product && `Product: ${product}`, crop && `Crop: ${crop}`].filter(Boolean);
+  if (context.length && !message.value) message.value = context.join('\n') + '\n\n';
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    const subject = product ? `Product enquiry — ${product.replace(/[\r\n]+/g, ' ')}` : 'Aadiy Fertilizer enquiry';
+    const body = [
+      `Name: ${fields.get('name')}`,
+      `Phone: ${fields.get('phone')}`,
+      `Email: ${fields.get('email')}`,
+      '',
+      fields.get('message'),
+    ].join('\r\n');
+    const mailto = `mailto:${form.dataset.recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    form.querySelector('[role="status"]').hidden = false;
+    window.location.href = mailto;
+  });
+}
