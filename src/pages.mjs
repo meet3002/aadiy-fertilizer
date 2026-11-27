@@ -1,4 +1,5 @@
 import { brandName, businessAddress, categories, categoryUrl, contactUrl, crops, email, productImages, productUrl, whatsappNumber } from './catalog.mjs';
+import { aboutContent } from './about.mjs';
 
 const home = ['Home', 'होम', 'હોમ'];
 const about = ['About Us', 'हमारे बारे में', 'અમારા વિશે'];
@@ -454,17 +455,40 @@ export function productPage(family, product) {
 }
 
 export function aboutPage() {
+  const { title, company, opening, introduction, vision, mission, values, commitment } = aboutContent;
   return layout({
     title: 'About Us',
-    description: 'Learn about Landwirt Crop Science, a crop inputs supplier based in Paddhari, Gujarat.',
+    description: 'Learn about Landwirt Crop Science, our crop protection and crop nutrition work, and our vision, mission, and values.',
     active: 'about',
-    body: `${pageIntro('./', about, ['A crop inputs supplier based in Paddhari, Gujarat.', 'पडधरी, गुजरात में स्थित कृषि सामग्री आपूर्तिकर्ता।', 'પડધરી, ગુજરાત સ્થિત ખેતીની સામગ્રીના સપ્લાયર.'])}
-      <section class="section"><div class="wrap story-grid">
+    body: `${pageIntro('./', title, location)}
+      <section class="section"><div class="wrap story-grid about-profile">
+        <div class="about-profile-copy">
+          <p><strong>${translated(company)}</strong> ${translated(opening)}</p>
+          ${introduction.map((paragraph) => `<p>${translated(paragraph)}</p>`).join('')}
+          ${link('./products.html', allProducts, 'button outline')}
+        </div>
         ${photo(seedlingImage, 'Hands checking a young crop plant', 'story-image')}
-        <div class="story-content"><h2>${translated(['Explore the catalog', 'उत्पाद सूची देखें', 'ઉત્પાદન સૂચિ જુઓ'])}</h2>
-        <p>${translated(['Our catalog covers crop nutrition products plus insecticides, fungicides, herbicides, plant growth inputs and specialty crop products.', 'हमारी सूची में फसल पोषण उत्पादों के साथ कीटनाशक, कवकनाशी, शाकनाशी, पौध वृद्धि उत्पाद और विशेष कृषि उत्पाद शामिल हैं।', 'અમારી સૂચિમાં પાક પોષણ ઉત્પાદનો સાથે જંતુનાશકો, ફૂગનાશકો, શાકનાશકો, છોડ વૃદ્ધિ ઉત્પાદનો અને વિશેષ કૃષિ ઉત્પાદનોનો સમાવેશ થાય છે.'])}</p>
-        ${link('./products.html', allProducts, 'button outline')}</div>
-      </div></section>${cta('./')}`,
+      </div></section>
+      <section class="section about-direction"><div class="wrap about-direction-grid">
+        <article class="about-panel">
+          <h2>${translated(vision.title)}</h2>
+          <p>${translated(vision.copy)}</p>
+        </article>
+        <article class="about-panel">
+          <h2>${translated(mission.title)}</h2>
+          <ul class="about-mission-list">${mission.items.map((item) => `<li>${translated(item)}</li>`).join('')}</ul>
+        </article>
+      </div></section>
+      <section class="section" aria-labelledby="about-values"><div class="wrap">
+        <h2 id="about-values">${translated(values.title)}</h2>
+        <ul class="about-values-grid" role="list">${values.items.map(([label, copy]) => `<li class="about-panel"><strong>${translated(label)}</strong> ${translated(copy)}</li>`).join('')}</ul>
+      </div></section>
+      <section class="section about-commitment" aria-labelledby="about-commitment"><div class="wrap">
+        <h2 id="about-commitment">${translated(commitment.title)}</h2>
+        <p>${translated(commitment.copy)}</p>
+        <p class="about-tagline"><strong>${translated(commitment.tagline)}</strong></p>
+      </div></section>
+      ${cta('./')}`,
   });
 }
 
