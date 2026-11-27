@@ -200,30 +200,12 @@ function categoryCards(base, showcase = false) {
   </div>`;
 }
 
-function cropArtwork(id) {
-  const leaf = '<path d="M46 58C33 47 31 35 34 24c14 2 23 12 23 25M47 58c13-11 15-23 12-34-14 2-23 12-23 25" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
-  const drawings = {
-    groundnut: '<path d="M27 51c-7 7-3 19 8 20 6 1 8 8 17 5 11-4 13-17 5-23-7-6-12-10-12-17" fill="#e7bd72" stroke="currentColor" stroke-width="3"/><path d="M35 55l4 15M45 52l4 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
-    til: `${leaf}<path d="M57 24l7-12M64 34l11-8M63 42l13-2" stroke="currentColor" stroke-width="3"/><ellipse cx="63" cy="11" rx="4" ry="2.5" fill="#d7bd74"/><ellipse cx="76" cy="24" rx="4" ry="2.5" fill="#d7bd74"/><ellipse cx="77" cy="40" rx="4" ry="2.5" fill="#d7bd74"/>`,
-    castor: `${leaf}<path d="M25 65c8-16 28-16 39 0-8-4-13-2-18 8-5-10-11-12-21-8Z" fill="#b2c96d" stroke="currentColor" stroke-width="3"/><circle cx="35" cy="58" r="3" fill="currentColor"/><circle cx="54" cy="58" r="3" fill="currentColor"/>`,
-    bajra: `${leaf}<path d="M58 72V25" stroke="currentColor" stroke-width="4"/><g fill="#cfb35c" stroke="currentColor" stroke-width="2"><ellipse cx="52" cy="27" rx="4" ry="7"/><ellipse cx="64" cy="27" rx="4" ry="7"/><ellipse cx="52" cy="39" rx="4" ry="7"/><ellipse cx="64" cy="39" rx="4" ry="7"/></g>`,
-    cotton: '<path d="M48 72V45M47 55l-15-9M49 55l14-10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="currentColor" stroke-width="3"><circle cx="35" cy="38" r="13"/><circle cx="48" cy="31" r="14"/><circle cx="61" cy="39" r="13"/></g><path d="M34 50l7 8 6-7 6 8 9-9" fill="none" stroke="#789d4f" stroke-width="3"/>',
-    mag: `${leaf}<path d="M25 57c5-10 31-12 43 0-10 18-32 20-43 0Z" fill="#9dbd58" stroke="currentColor" stroke-width="3"/><g fill="#d8dd8e"><circle cx="35" cy="58" r="5"/><circle cx="47" cy="58" r="5"/><circle cx="59" cy="58" r="5"/></g>`,
-    udad: `${leaf}<path d="M24 61c17-13 34-12 45 1-17 16-33 14-45-1Z" fill="#544a3e" stroke="currentColor" stroke-width="3"/><g fill="#2e2923"><circle cx="34" cy="60" r="4"/><circle cx="45" cy="59" r="4"/><circle cx="57" cy="60" r="4"/></g>`,
-    chodi: `${leaf}<path d="M24 63c14-19 37-22 48-4-12 17-34 17-48 4Z" fill="#a9c66b" stroke="currentColor" stroke-width="3"/><path d="M30 63c12 4 25 3 37-4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="42" cy="62" r="3" fill="#e7d997"/>`,
-    tuver: `${leaf}<path d="M28 61c11-17 28-20 43-8-8 19-28 23-43 8Z" fill="#b6d177" stroke="currentColor" stroke-width="3"/><g fill="#e2bd54"><circle cx="38" cy="57" r="4"/><circle cx="49" cy="57" r="4"/><circle cx="60" cy="56" r="4"/></g>`,
-    wheat: '<path d="M44 74c7-22 10-39 8-58" fill="none" stroke="currentColor" stroke-width="4"/><g fill="#d8bd54" stroke="currentColor" stroke-width="2.5"><ellipse cx="47" cy="19" rx="5" ry="9" transform="rotate(-20 47 19)"/><ellipse cx="57" cy="27" rx="5" ry="9" transform="rotate(35 57 27)"/><ellipse cx="43" cy="34" rx="5" ry="9" transform="rotate(-25 43 34)"/><ellipse cx="55" cy="42" rx="5" ry="9" transform="rotate(38 55 42)"/><ellipse cx="39" cy="49" rx="5" ry="9" transform="rotate(-28 39 49)"/></g>',
-    chana: `${leaf}<g fill="#d7b45d" stroke="currentColor" stroke-width="3"><circle cx="37" cy="59" r="12"/><circle cx="52" cy="52" r="12"/><circle cx="60" cy="66" r="11"/></g><path d="M33 55l8 8M48 48l8 8M56 62l7 8" stroke="currentColor" stroke-width="2"/>`,
-    geera: `${leaf}<path d="M48 53l2 20M40 60l10-7 9 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><g fill="#b98f43"><ellipse cx="38" cy="61" rx="3" ry="7" transform="rotate(-45 38 61)"/><ellipse cx="50" cy="60" rx="3" ry="7"/><ellipse cx="61" cy="61" rx="3" ry="7" transform="rotate(45 61 61)"/><ellipse cx="43" cy="70" rx="3" ry="7" transform="rotate(-60 43 70)"/></g>`,
-    garlic: `${leaf}<path d="M48 31c-2 11-14 13-19 27-6 18 10 24 20 13 11 12 26 5 20-13-5-14-17-16-21-27Z" fill="#f5edda" stroke="currentColor" stroke-width="3"/><path d="M48 34v36M37 51c2 8 6 12 11 15M60 51c-2 8-6 12-11 15" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
-    onion: `${leaf}<path d="M48 30c1 13-18 17-20 31-2 13 9 18 20 18s22-5 20-18c-2-14-19-18-20-31Z" fill="#d8aa78" stroke="currentColor" stroke-width="3"/><path d="M48 34c-8 10-14 23-12 35M48 34c8 10 14 23 12 35" fill="none" stroke="#a56b46" stroke-width="2.5"/>`,
-    'summer-groundnut': '<circle cx="18" cy="20" r="9" fill="#e7c35b" stroke="currentColor" stroke-width="3"/><path d="M28 55c-8 6-5 18 5 20 7 1 9 7 18 3 11-5 12-18 3-24-7-5-10-8-10-16" fill="#e7bd72" stroke="currentColor" stroke-width="3"/><path d="M36 59l4 11M45 56l4 12" stroke="currentColor" stroke-width="2.5"/>',
-  };
-  return `<span class="crop-illustration" aria-hidden="true"><svg viewBox="0 0 96 96" role="img"><circle cx="48" cy="48" r="43" fill="#edf4df"/>${drawings[id] ?? leaf}</svg></span>`;
+function cropArtwork(base, id) {
+  return `<img class="crop-illustration" src="${base}assets/crops/${id}.png" alt="" width="192" height="192" loading="lazy" decoding="async">`;
 }
 
 function cropLinks(base) {
-  return `<div class="crop-grid">${crops.map(([id, ...name]) => `<a href="${base}services-details.html#${id}" class="crop-link">${cropArtwork(id)}${translated(name)}</a>`).join('')}</div>`;
+  return `<div class="crop-grid">${crops.map(([id, ...name]) => `<a href="${base}services-details.html#${id}" class="crop-link">${cropArtwork(base, id)}${translated(name)}</a>`).join('')}</div>`;
 }
 
 const features = [
@@ -490,7 +472,7 @@ export function servicesPage() {
         <div class="section-heading"><div><h2>${translated(['Enquire by crop', 'फसल के अनुसार पूछताछ करें', 'પાક મુજબ પૂછપરછ કરો'])}</h2></div>
         <p>${translated(['Choose a crop to include it in your enquiry.', 'पूछताछ में शामिल करने के लिए फसल चुनें।', 'પૂછપરછમાં સામેલ કરવા માટે પાક પસંદ કરો.'])}</p></div>
         <div class="service-grid">${crops.map(([id, ...name]) => `<article class="service-card" id="${id}">
-          ${cropArtwork(id)}<h3>${translated(name)}</h3>
+          ${cropArtwork('./', id)}<h3>${translated(name)}</h3>
           ${link('./' + contactUrl(null, name[0]), enquiry, 'button outline')}
         </article>`).join('')}</div>
       </div></section>${cta('./')}`,
