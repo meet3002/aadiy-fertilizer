@@ -62,14 +62,18 @@ function header(base, active) {
         ${link(base + 'contact.html', enquiry, 'button primary mobile-enquiry')}
       </nav>
       <div class="header-actions">
-        <label class="language">${icon('globe')}
-          <span class="sr-only">${translated(['Language', 'भाषा', 'ભાષા'])}</span>
-          <select id="language">
+        <div class="language" hidden>
+          <button type="button" class="language-trigger" aria-controls="language-options" aria-expanded="false">
+            ${icon('globe')}<span class="sr-only">${translated(['Language', 'भाषा', 'ભાષા'])}</span>
+            <span class="language-current" lang="en">English</span>
+          </button>
+          <div class="language-options" id="language-options" hidden></div>
+          <select id="language" hidden>
             <option value="en" lang="en">English</option>
             <option value="hi" lang="hi">हिन्दी</option>
             <option value="gu" lang="gu">ગુજરાતી</option>
           </select>
-        </label>
+        </div>
         <button class="theme-toggle" type="button" aria-pressed="false" ${aria(['Dark mode', 'डार्क मोड', 'ડાર્ક મોડ'])} hidden>
           <span class="theme-moon" aria-hidden="true">&#9790;</span>
           <span class="theme-sun" aria-hidden="true">&#9728;&#65038;</span>

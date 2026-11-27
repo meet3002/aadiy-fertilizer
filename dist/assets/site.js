@@ -1,6 +1,19 @@
 document.documentElement.classList.add('has-js');
 
 const language = document.querySelector('#language');
+const languagePicker = language.closest('.language');
+const languageTrigger = languagePicker.querySelector('.language-trigger');
+const languageCurrent = languagePicker.querySelector('.language-current');
+const languageOptions = languagePicker.querySelector('.language-options');
+const languageButtons = Array.from(language.options, (option) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.value = option.value;
+  button.lang = option.lang;
+  button.textContent = option.textContent;
+  languageOptions.append(button);
+  return button;
+});
 const translatedText = [...document.querySelectorAll('[data-hi][data-gu]')].map((element) => ({
   element,
   en: element.textContent,
@@ -13,6 +26,9 @@ const translatedLabels = [...document.querySelectorAll('[data-aria-hi][data-aria
 function setLanguage(locale) {
   document.documentElement.lang = locale;
   language.value = locale;
+  languageCurrent.textContent = language.selectedOptions[0].textContent;
+  languageCurrent.lang = locale;
+  for (const button of languageButtons) button.setAttribute('aria-pressed', String(button.value === locale));
   for (const { element, en } of translatedText) {
     element.textContent = locale === 'en' ? en : element.dataset[locale];
   }
@@ -24,11 +40,39 @@ function setLanguage(locale) {
 
 let preferredLanguage;
 try { preferredLanguage = localStorage.getItem('landwirt-language'); } catch {}
-if (preferredLanguage === 'hi' || preferredLanguage === 'gu') setLanguage(preferredLanguage);
+setLanguage(preferredLanguage === 'hi' || preferredLanguage === 'gu' ? preferredLanguage : 'en');
+languagePicker.hidden = false;
 
 language.addEventListener('change', () => {
   setLanguage(language.value);
   try { localStorage.setItem('landwirt-language', language.value); } catch {}
+});
+
+function setLanguageMenu(open) {
+  languageOptions.hidden = !open;
+  languageTrigger.setAttribute('aria-expanded', String(open));
+}
+
+languageTrigger.addEventListener('click', () => setLanguageMenu(languageOptions.hidden));
+languageOptions.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  language.value = button.value;
+  language.dispatchEvent(new Event('change'));
+  setLanguageMenu(false);
+  languageTrigger.focus();
+});
+languagePicker.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || languageOptions.hidden) return;
+  event.stopPropagation();
+  setLanguageMenu(false);
+  languageTrigger.focus();
+});
+languagePicker.addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !languagePicker.contains(event.relatedTarget)) setLanguageMenu(false);
+});
+document.addEventListener('click', (event) => {
+  if (!languagePicker.contains(event.target)) setLanguageMenu(false);
 });
 
 const nav = document.querySelector('#main-nav');

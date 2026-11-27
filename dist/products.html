@@ -43,14 +43,18 @@
         <a href="./contact.html" class="button primary mobile-enquiry"><span data-hi="पूछताछ करें" data-gu="પૂછપરછ કરો">Make an enquiry</span></a>
       </nav>
       <div class="header-actions">
-        <label class="language"><span class="icon" aria-hidden="true">globe</span>
-          <span class="sr-only"><span data-hi="भाषा" data-gu="ભાષા">Language</span></span>
-          <select id="language">
+        <div class="language" hidden>
+          <button type="button" class="language-trigger" aria-controls="language-options" aria-expanded="false">
+            <span class="icon" aria-hidden="true">globe</span><span class="sr-only"><span data-hi="भाषा" data-gu="ભાષા">Language</span></span>
+            <span class="language-current" lang="en">English</span>
+          </button>
+          <div class="language-options" id="language-options" hidden></div>
+          <select id="language" hidden>
             <option value="en" lang="en">English</option>
             <option value="hi" lang="hi">हिन्दी</option>
             <option value="gu" lang="gu">ગુજરાતી</option>
           </select>
-        </label>
+        </div>
         <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" data-aria-hi="डार्क मोड" data-aria-gu="ડાર્ક મોડ" hidden>
           <span class="theme-moon" aria-hidden="true">&#9790;</span>
           <span class="theme-sun" aria-hidden="true">&#9728;&#65038;</span>
