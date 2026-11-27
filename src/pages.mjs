@@ -112,7 +112,7 @@ export function layout({ title, description, active, body, base = './', preloadI
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${escape(title)} | ${brandName}</title>
   <meta name="description" content="${escape(description)}">
-  <meta name="theme-color" content="#12392a">
+  <meta name="theme-color" content="#fdfefb">
   <link rel="manifest" href="${base}app.webmanifest" crossorigin="use-credentials">
   <link rel="apple-touch-icon" href="${base}assets/app-icon-180.png" sizes="180x180">
   <link rel="icon" href="${base}${logoImage}" type="image/png" sizes="192x192">
@@ -182,21 +182,21 @@ function homeQuickLinks() {
   </nav>`;
 }
 
-function categoryCards(base, highlight = false) {
-  const featured = categories.slice(0, 8);
-  const leading = featured.find(({ id }) => id === 'bio-insecticides');
-  const items = highlight ? [leading, ...featured.filter((category) => category !== leading)] : categories;
-  return `<div class="category-grid${highlight ? ' category-grid-featured' : ''}">
-    ${items.map((category) => {
-      const lead = highlight && category === leading;
-      const wide = highlight && category.id === 'specialty-inputs';
-      const firstProduct = category.products[0];
-      const hasPhoto = Boolean(firstProduct && productImages[firstProduct.name]);
-      return `<a class="category-card theme-${category.theme}${lead ? ' category-lead' : ''}${wide ? ' category-wide' : ''}${hasPhoto ? ' has-category-photo' : ''}" href="${base}${categoryUrl(category)}"${highlight ? ' data-reveal' : ''}>${lead ? `\n        ${photo(base + irrigationImage, '', 'category-image')}` : hasPhoto ? `\n        ${photo(`${base}assets/products/${category.id}-${firstProduct.id}.jpg`, '', 'category-product-image')}` : ''}
-        ${hasPhoto ? '' : `<span class="category-icon">${icon(category.icon)}</span>`}
-        <span class="category-copy"><h3>${translated(category.name)}</h3><p>${translated(category.description)}</p></span>
+function categoryCards(base, showcase = false) {
+  return `<div class="category-grid${showcase ? ' category-grid-showcase' : ''}">
+    ${categories.map((category) => {
+      const pack = showcase && category.id === 'agricultural-insecticide'
+        ? category.products.find((product) => product.id === 'pridwirt-insecticide')
+        : category.products[0];
+      const hasPhoto = Boolean(pack && productImages[pack.name]);
+      const thumbnail = hasPhoto
+        ? photo(`${base}assets/products/${category.id}-${pack.id}.jpg`, '', 'category-product-image')
+        : `<span class="category-icon">${icon(category.icon)}</span>`;
+      return `<a class="category-card theme-${category.theme}${hasPhoto ? ' has-category-photo' : ''}" href="${base}${categoryUrl(category)}"${showcase ? ' data-reveal="product"' : ''}>
+        ${showcase ? `<span class="category-media">${thumbnail}</span>` : thumbnail}
+        <span class="category-copy"><h3>${translated(category.name)}</h3>${showcase ? '' : `<p>${translated(category.description)}</p>`}</span>
       </a>`;
-    }).join('')} 
+    }).join('')}
   </div>`;
 }
 
@@ -266,6 +266,7 @@ function featureOverview() {
             ${photo(image, '', 'feature-stage-image')}
             <figcaption>${translated(caption)}</figcaption>
           </figure>`).join('')}
+          <span class="feature-progress"></span>
         </div>
         <div class="feature-list">
           ${features.map((feature, index) => `<article class="feature-card${index === 0 ? ' is-current' : ''}" data-feature-step="${index}" data-reveal>
@@ -299,16 +300,16 @@ export function homePage() {
     preloadImage: bannerScenes[0].media + '.jpg',
     body: `${carousel()}
       ${homeQuickLinks()}
-      ${featureOverview()}
-      <section class="section section-categories" id="product-categories">
+      <section class="section section-categories" id="product-categories" aria-labelledby="product-categories-title">
         <div class="wrap">
-          <div class="section-heading">
-            <div>${kicker(catalogLabel)}<h2>${translated(['Explore our fertilizer range', 'हमारे उर्वरक उत्पाद देखें', 'અમારા ખાતર ઉત્પાદનો જુઓ'])}</h2></div>
-            <p>${translated(['Browse sample listings across eight fertilizer categories.', 'आठ उर्वरक श्रेणियों में नमूना उत्पाद देखें।', 'આઠ ખાતર શ્રેણીઓમાં નમૂનાનાં ઉત્પાદનો જુઓ.'])}</p>
+          <div class="section-heading" data-reveal>
+            <div>${kicker(catalogLabel)}<h2 id="product-categories-title">${translated(['Crop protection & nutrition', 'फसल सुरक्षा और पोषण', 'પાક સંરક્ષણ અને પોષણ'])}</h2></div>
+            ${link('./products.html', allProducts, 'button outline')}
           </div>
           ${categoryCards('./', true)}
         </div>
       </section>
+      ${featureOverview()}
       <section class="section section-about">
         <div class="wrap story-grid">
           ${photo(seedlingImage, 'A grower inspecting a seedling in field soil', 'story-image')}

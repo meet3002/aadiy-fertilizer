@@ -186,13 +186,23 @@ if (revealItems.length && 'IntersectionObserver' in window) {
 const featureSteps = [...document.querySelectorAll('[data-feature-step]')];
 if (featureSteps.length) {
   const featurePhotos = [...document.querySelectorAll('[data-feature-photo]')];
+  const progress = document.querySelector('.feature-progress');
   let activeFeature = 0;
   let featureFrame;
 
   function updateFeature() {
     featureFrame = undefined;
     const midpoint = window.innerHeight * 0.48;
-    const firstBelow = featureSteps.findIndex((step) => step.getBoundingClientRect().bottom >= midpoint);
+    const bounds = featureSteps.map((step) => step.getBoundingClientRect());
+    const first = bounds[0];
+    const last = bounds[bounds.length - 1];
+    const start = first.top + first.height / 2;
+    const end = last.top + last.height / 2;
+    if (progress && end > start) {
+      const fraction = Math.max(0, Math.min(1, (midpoint - start) / (end - start)));
+      progress.style.setProperty('--feature-progress', fraction);
+    }
+    const firstBelow = bounds.findIndex((step) => step.bottom >= midpoint);
     const index = firstBelow < 0 ? featureSteps.length - 1 : firstBelow;
     if (index === activeFeature) return;
     activeFeature = index;
