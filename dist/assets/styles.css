@@ -345,19 +345,6 @@ main:focus { outline: none; }
 
 .section-about, .related { background: var(--tinted-surface); }
 .section-about { position: relative; isolation: isolate; overflow: hidden; }
-.section-about::before {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  right: -8rem;
-  bottom: -7rem;
-  width: min(48vw, 42rem);
-  aspect-ratio: 1.25;
-  border-radius: 48% 0 0 0;
-  background: url(seedling.jpg) 50% 58% / cover no-repeat;
-  opacity: .1;
-  mask-image: linear-gradient(135deg, transparent 4%, #000a 48%, #000 82%);
-}
 .section-about::after {
   content: "";
   position: absolute;
