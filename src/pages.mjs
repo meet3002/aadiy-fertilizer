@@ -122,6 +122,9 @@ export function layout({ title, description, active, body, base = './', preloadI
   <script src="${base}assets/site.js" defer></script>
 </head>
 <body>
+  <div class="page-loader" aria-hidden="true" hidden>
+    <div class="page-loader-mark"><img src="${base}${logoImage}" width="192" height="192" alt=""></div>
+  </div>
   ${header(base, active)}
   <main id="main" tabindex="-1">${body}</main>
   ${footer(base)}

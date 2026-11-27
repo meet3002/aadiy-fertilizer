@@ -6,6 +6,17 @@
   let preference;
   let toggle;
 
+  root.classList.add('is-loading');
+  const loadingTimeout = window.setTimeout(finishLoading, 3000);
+  document.addEventListener('DOMContentLoaded', finishLoading, { once: true });
+  document.addEventListener('focusin', finishLoading, { once: true });
+  window.addEventListener('pagehide', finishLoading, { once: true });
+
+  function finishLoading() {
+    root.classList.remove('is-loading');
+    window.clearTimeout(loadingTimeout);
+  }
+
   function applyTheme() {
     const theme = preference ?? (systemTheme.matches ? 'dark' : 'light');
     root.dataset.theme = theme;
