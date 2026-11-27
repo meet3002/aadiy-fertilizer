@@ -333,15 +333,15 @@ export function homePage() {
           </div>
         </div>
       </section>
-      <section class="section crop-section">
+      <section class="section crop-section" id="crop-selector" aria-labelledby="crop-selector-title">
         ${photo(maizeImage, '', 'crop-overview-image')}
         <div class="wrap crop-overview">
           <div class="crop-overview-content" data-reveal>
             ${kicker(services)}
-            <h2>${translated(['Start with your crop', 'अपनी फसल से शुरू करें', 'તમારા પાકથી શરૂઆત કરો'])}</h2>
+            <h2 id="crop-selector-title">${translated(['Start with your crop', 'अपनी फसल से शुरू करें', 'તમારા પાકથી શરૂઆત કરો'])}</h2>
             <p>${translated(['Tell us what you grow so we can help you find product information.', 'आप क्या उगाते हैं, हमें बताएँ ताकि हम उत्पाद की जानकारी ढूँढने में मदद कर सकें।', 'તમે શું ઉગાડો છો તે જણાવો જેથી અમે ઉત્પાદનની માહિતી શોધવામાં મદદ કરી શકીએ.'])}</p>
-            ${cropLinks('./')}
           </div>
+          <div class="crop-picker">${cropLinks('./')}</div>
         </div>
       </section>
       ${cta('./')}`,
