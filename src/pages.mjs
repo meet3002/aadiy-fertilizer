@@ -332,17 +332,6 @@ export function homePage() {
       </section>
       ${homeOfferings()}
       ${featureOverview()}
-      <section class="section section-about">
-        <div class="wrap story-grid">
-          ${photo(seedlingImage, 'A grower inspecting a seedling in field soil', 'story-image')}
-          <div class="story-content" data-reveal>
-            ${kicker(about)}
-            <h2>${translated(['Crop nutrition in Paddhari', 'पडधरी में फसल पोषण', 'પડધરીમાં પાક પોષણ'])}</h2>
-            <p>${translated(['Landwirt Crop Science is based in Paddhari, Gujarat. Use the catalog to explore fertilizer types and enquire about availability.', 'लैंडविर्ट क्रॉप साइंस पडधरी, गुजरात में स्थित है। उर्वरकों के प्रकार देखें और उपलब्धता के बारे में पूछें।', 'લેન્ડવિર્ટ ક્રોપ સાયન્સ પડધરી, ગુજરાતમાં સ્થિત છે. ખાતરના પ્રકારો જુઓ અને ઉપલબ્ધતા વિશે પૂછપરછ કરો.'])}</p>
-            ${link('./about-us.html', about, 'button outline')}
-          </div>
-        </div>
-      </section>
       <section class="section crop-section" id="crop-selector" aria-labelledby="crop-selector-title">
         ${photo(maizeImage, '', 'crop-overview-image')}
         <div class="wrap crop-overview">
@@ -352,6 +341,17 @@ export function homePage() {
             <p>${translated(['Tell us what you grow so we can help you find product information.', 'आप क्या उगाते हैं, हमें बताएँ ताकि हम उत्पाद की जानकारी ढूँढने में मदद कर सकें।', 'તમે શું ઉગાડો છો તે જણાવો જેથી અમે ઉત્પાદનની માહિતી શોધવામાં મદદ કરી શકીએ.'])}</p>
           </div>
           <div class="crop-picker">${cropLinks('./')}</div>
+        </div>
+      </section>
+      <section class="section section-about">
+        <div class="wrap story-grid">
+          ${photo(seedlingImage, 'A grower inspecting a seedling in field soil', 'story-image')}
+          <div class="story-content" data-reveal>
+            ${kicker(about)}
+            <h2>${translated(['Crop nutrition in Paddhari', 'पडधरी में फसल पोषण', 'પડધરીમાં પાક પોષણ'])}</h2>
+            <p>${translated(['Landwirt Crop Science is based in Paddhari, Gujarat. Use the catalog to explore fertilizer types and enquire about availability.', 'लैंडविर्ट क्रॉप साइंस पडधरी, गुजरात में स्थित है। उर्वरकों के प्रकार देखें और उपलब्धता के बारे में पूछें।', 'લેન્ડવિર્ટ ક્રોપ સાયન્સ પડધરી, ગુજરાતમાં સ્થિત છે. ખાતરના પ્રકારો જુઓ અને ઉપલબ્ધતા વિશે પૂછપરછ કરો.'])}</p>
+            ${link('./about-us.html', about, 'button outline')}
+          </div>
         </div>
       </section>
       ${cta('./')}`,
