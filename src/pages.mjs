@@ -14,6 +14,7 @@ const seedlingImage = 'assets/seedling.jpg';
 const irrigationImage = 'assets/irrigation.jpg';
 const maizeImage = 'assets/maize.jpg';
 const logoImage = 'assets/landwirt-logo.png';
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(brandName + ', ' + businessAddress);
 
 export function escape(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -101,7 +102,7 @@ function footer(base) {
       </div>
       <div class="footer-contact"><h2>${translated(['Get in touch', 'संपर्क करें', 'સંપર્ક કરો'])}</h2>
         <a href="mailto:${email}">${icon('mail')}${email}</a>
-        <p>${icon('location_on')}${escape(businessAddress)}</p>
+        <a href="${escape(mapsUrl)}" target="_blank" rel="noopener noreferrer">${icon('location_on')}<span>${escape(businessAddress)}</span></a>
       </div>
     </div>
     <div class="wrap footer-bottom"><span>© 2026 ${brandName}</span><span>${translated(location)}</span></div>
@@ -291,7 +292,6 @@ function featureOverview() {
             ${photo(image, '', 'feature-stage-image')}
             <figcaption>${translated(caption)}</figcaption>
           </figure>`).join('')}
-          <span class="feature-progress"></span>
         </div>
         <div class="feature-list">
           ${features.map((feature, index) => `<article class="feature-card${index === 0 ? ' is-current' : ''}" data-feature-step="${index}" data-reveal>
@@ -387,8 +387,7 @@ function productArt(base, family, product, detail = false) {
 function productCard(base, family, product, search = false) {
   return `<a class="product-card theme-${family.theme}" href="${base + productUrl(family, product)}"${search ? ` data-search-item="${escape([product.name, product.grade, ...family.name].join(' '))}" data-family="${family.id}" hidden` : ''}>
     ${productArt(base, family, product)}
-    <span class="product-card-copy"><span class="product-family">${translated(family.name)}</span><strong>${escape(product.name)}</strong>
-      <span class="product-view">${translated(['View product', 'उत्पाद देखें', 'ઉત્પાદન જુઓ'])}</span></span>
+    <span class="product-card-copy"><span class="product-family">${translated(family.name)}</span><strong>${escape(product.name)}</strong></span>
   </a>`;
 }
 
@@ -524,7 +523,7 @@ export function servicesPage() {
 }
 
 export function contactPage() {
-  const address = (label, value) => `<div>${icon('location_on')}<div><dt>${translated(label)}</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(value)}" target="_blank" rel="noopener noreferrer">${escape(value)}</a></dd></div></div>`;
+  const address = (label, value) => `<div>${icon('location_on')}<div><dt>${translated(label)}</dt><dd><a href="${escape(mapsUrl)}" target="_blank" rel="noopener noreferrer">${escape(value)}</a></dd></div></div>`;
   return layout({
     title: 'Contact',
     description: 'Contact Landwirt Crop Science in Paddhari. Prepare a product, grade, or distributor enquiry.',

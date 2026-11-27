@@ -53,7 +53,9 @@ function setLanguageMenu(open) {
   languageTrigger.setAttribute('aria-expanded', String(open));
 }
 
-languageTrigger.addEventListener('click', () => setLanguageMenu(languageOptions.hidden));
+languageTrigger.addEventListener('click', (event) => {
+  if (event.pointerType !== 'mouse' || languageOptions.hidden) setLanguageMenu(languageOptions.hidden);
+});
 languageOptions.addEventListener('click', (event) => {
   const button = event.target.closest('button');
   if (!button) return;
@@ -78,6 +80,21 @@ document.addEventListener('click', (event) => {
 const nav = document.querySelector('#main-nav');
 const menuToggle = document.querySelector('.menu-toggle');
 const productMenu = document.querySelector('.product-menu');
+
+function openOnHover(element, setOpen) {
+  element.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') setOpen(true);
+  });
+  element.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse' && !element.querySelector(':focus-visible')) setOpen(false);
+  });
+}
+
+openOnHover(languagePicker, setLanguageMenu);
+openOnHover(productMenu, (open) => { productMenu.open = open; });
+productMenu.querySelector('summary').addEventListener('click', (event) => {
+  if (event.pointerType === 'mouse' && productMenu.open) event.preventDefault();
+});
 
 function setMobileMenu(open) {
   nav.classList.toggle('is-open', open);
@@ -171,7 +188,7 @@ if (carousel) {
 
   function startRotation() {
     stopRotation();
-    if (!allowsMotion() || !inView || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+    if (!allowsMotion() || !inView || document.hidden || carousel.querySelector(':focus-visible')) return;
     carousel.classList.add('is-rotating');
     rotation = window.setInterval(() => showSlide(current + 1), 12000);
   }
@@ -206,10 +223,10 @@ if (carousel) {
     startRotation();
   });
 
-  carousel.addEventListener('mouseenter', stopRotation);
-  carousel.addEventListener('mouseleave', startRotation);
-  carousel.addEventListener('focusin', stopRotation);
-  carousel.addEventListener('focusout', startRotation);
+  carousel.addEventListener('focusin', (event) => {
+    if (event.target.matches(':focus-visible')) stopRotation();
+  });
+  carousel.addEventListener('focusout', () => window.requestAnimationFrame(startRotation));
   document.addEventListener('visibilitychange', syncMotion);
   reducedMotion.addEventListener('change', syncMotion);
   syncMotion();
@@ -230,23 +247,13 @@ if (revealItems.length && 'IntersectionObserver' in window) {
 const featureSteps = [...document.querySelectorAll('[data-feature-step]')];
 if (featureSteps.length) {
   const featurePhotos = [...document.querySelectorAll('[data-feature-photo]')];
-  const progress = document.querySelector('.feature-progress');
   let activeFeature = 0;
   let featureFrame;
 
   function updateFeature() {
     featureFrame = undefined;
     const midpoint = window.innerHeight * 0.48;
-    const bounds = featureSteps.map((step) => step.getBoundingClientRect());
-    const first = bounds[0];
-    const last = bounds[bounds.length - 1];
-    const start = first.top + first.height / 2;
-    const end = last.top + last.height / 2;
-    if (progress && end > start) {
-      const fraction = Math.max(0, Math.min(1, (midpoint - start) / (end - start)));
-      progress.style.setProperty('--feature-progress', fraction);
-    }
-    const firstBelow = bounds.findIndex((step) => step.bottom >= midpoint);
+    const firstBelow = featureSteps.findIndex((step) => step.getBoundingClientRect().bottom >= midpoint);
     const index = firstBelow < 0 ? featureSteps.length - 1 : firstBelow;
     if (index === activeFeature) return;
     activeFeature = index;
