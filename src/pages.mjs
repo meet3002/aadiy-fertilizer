@@ -160,13 +160,13 @@ const bannerScenes = [
 function carousel() {
   const controls = bannerScenes.map((scene, index) => `<button class="hero-dot" type="button" data-slide-to="${index}" aria-pressed="${index === 0}">${translated(scene.label)}<span class="hero-track" aria-hidden="true"></span></button>`).join('');
   return `<section class="hero" data-carousel aria-labelledby="hero-title">
-    <div class="hero-media" aria-hidden="true">
-      ${bannerScenes.map(({ media }, index) => `<div class="hero-scene${index === 0 ? ' is-current' : ''}" data-slide>
-        <img class="hero-image" src="${media}.jpg" alt="" fetchpriority="${index === 0 ? 'high' : 'low'}">
-        <video class="hero-video" data-hero-video="${media}.mp4" data-hero-webm="${media}.webm" muted loop playsinline preload="none"></video>
-      </div>`).join('')}
-    </div>
     <div class="wrap hero-shell">
+      <div class="hero-media" aria-hidden="true">
+        ${bannerScenes.map(({ media }, index) => `<div class="hero-scene${index === 0 ? ' is-current' : ''}" data-slide>
+          <img class="hero-image" src="${media}.jpg" alt="" fetchpriority="${index === 0 ? 'high' : 'low'}">
+          <video class="hero-video" data-hero-video="${media}.mp4" data-hero-webm="${media}.webm" muted loop playsinline preload="none"></video>
+        </div>`).join('')}
+      </div>
       <div class="hero-content">
         ${kicker(['Crop protection & nutrition', 'फसल सुरक्षा और पोषण', 'પાક સંરક્ષણ અને પોષણ'])}
         <h1 id="hero-title">${translated(['Crop science,', 'फसल विज्ञान,', 'પાક વિજ્ઞાન,'])} <em>${translated(['rooted in the field.', 'जिसकी जड़ें खेतों में हैं।', 'જેનાં મૂળ ખેતરમાં છે.'])}</em></h1>
