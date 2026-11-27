@@ -1,4 +1,4 @@
-import { brandName, businessAddress, categories, categoryUrl, contactUrl, crops, email, productImages, productUrl, whatsappNumber } from './catalog.mjs';
+import { brandName, businessAddress, categories, categoryUrl, contactUrl, crops, email, fertilizerCategories, productImages, productUrl, whatsappNumber } from './catalog.mjs';
 import { aboutContent } from './about.mjs';
 
 const home = ['Home', 'होम', 'હોમ'];
@@ -208,6 +208,34 @@ function categoryCards(base, showcase = false) {
   </div>`;
 }
 
+const offeringsOrder = [
+  'water-soluble', 'liquid-suspension', 'sulphur-based', 'plant-growth-regulators',
+  'edta', 'mixed-micronutrients', 'soil-application', 'biofertilizer',
+];
+
+function homeOfferings() {
+  const availability = ['Ask about availability', 'उपलब्धता के बारे में पूछें', 'ઉપલબ્ધતા વિશે પૂછો'];
+  return `<section class="section offerings-section" id="what-we-serve" aria-labelledby="offerings-title">
+    <div class="wrap">
+      <div class="offerings-heading" data-reveal>
+        ${kicker(['Products and services', 'उत्पाद और सेवाएँ', 'ઉત્પાદનો અને સેવાઓ'])}
+        <h2 id="offerings-title">${translated(['What We Serve', 'हम क्या प्रदान करते हैं', 'અમે શું પૂરું પાડીએ છીએ'])}</h2>
+      </div>
+      <div class="offerings-grid">
+        ${offeringsOrder.map((id) => {
+          const { name, description } = fertilizerCategories.find((category) => category.id === id);
+          return `<a class="offering-card" href="./${escape(contactUrl(name[0]))}" data-reveal>
+            <img class="offering-photo" src="./assets/offerings/${id}.jpg" width="256" height="256" alt="" loading="lazy" decoding="async">
+            <h3>${translated(name)}</h3>
+            <p>${translated(description)}</p>
+            <span class="offering-action">${translated(availability)}</span>
+          </a>`;
+        }).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
 function cropArtwork(base, id) {
   return `<img class="crop-illustration" src="${base}assets/crops/${id}.png" alt="" width="192" height="192" loading="lazy" decoding="async">`;
 }
@@ -299,6 +327,7 @@ export function homePage() {
           ${categoryCards('./', true)}
         </div>
       </section>
+      ${homeOfferings()}
       ${featureOverview()}
       <section class="section section-about">
         <div class="wrap story-grid">

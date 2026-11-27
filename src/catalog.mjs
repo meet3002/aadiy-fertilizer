@@ -112,7 +112,7 @@ const allCategories = [
       item('nutri-max-g4', 'Nutri Max G-4 EDTA', 'G-4', { Zinc: '6%', Iron: '4%', Manganese: '1%', Copper: '0.5%', Boron: '0.5%' }),
     ]),
   category('sulphur-based', 'Sulfideshop.html', 'grid_view', 'gold',
-    ['Sulfide-based Fertilizer', 'सल्फाइड-आधारित उर्वरक', 'સલ્ફાઇડ આધારિત ખાતર'],
+    ['Sulphur & Sulphate Fertilizers', 'सल्फर और सल्फेट उर्वरक', 'સલ્ફર અને સલ્ફેટ ખાતરો'],
     ['Sulphur products and magnesium, iron and zinc sulphates.', 'सल्फर उत्पाद और मैग्नीशियम, आयरन व जिंक सल्फेट।', 'સલ્ફર ઉત્પાદનો અને મેગ્નેશિયમ, આયર્ન અને ઝિંક સલ્ફેટ.'], [
       item('magnesium-sulphate', 'Magnesium Sulphate', 'Mg'),
       item('sulphur-fada', 'Sulphur 90% Fada', 'S 90%'),
@@ -120,13 +120,13 @@ const allCategories = [
       item('zinc-sulphate', 'Zinc Sulphate Monohydrate', 'Zn'),
     ]),
   category('plant-growth-regulators', 'PGR.html', 'spa', 'blue',
-    ['Plant Growth Regulators', 'पौध वृद्धि नियामक', 'છોડ વૃદ્ધિ નિયામકો'],
-    ['The plant growth regulator range, including Potassium Humate.', 'पोटैशियम ह्यूमेट सहित पौध वृद्धि नियामक श्रेणी।', 'પોટેશિયમ હ્યુમેટ સહિતના છોડ વૃદ્ધિ નિયામકો.'], [
+    ['Plant Growth Regulators (PGR)', 'पौध वृद्धि नियामक (पीजीआर)', 'છોડ વૃદ્ધિ નિયામકો (પીજીઆર)'],
+    ['Formulations for specific crops and growth stages.', 'खास फसलों और वृद्धि की अवस्थाओं के लिए फॉर्मूले।', 'ચોક્કસ પાકો અને વૃદ્ધિના તબક્કા માટેનાં ફોર્મ્યુલેશન.'], [
       item('potassium-humate', 'Potassium Humate 98%', '98%'),
     ]),
   category('biofertilizer', 'biofertilizer.html', 'eco', 'olive',
     ['Biofertilizer', 'जैव उर्वरक', 'જૈવિક ખાતર'],
-    ['Micoraza biofertilizer in standard and granule formats.', 'मानक और दानेदार स्वरूप में मिकोराज़ा जैव उर्वरक।', 'સામાન્ય અને દાણાદાર સ્વરૂપમાં મિકોરાઝા જૈવિક ખાતર.'], [
+    ['Microbial inputs for crop nutrition and the root zone.', 'फसल पोषण और जड़ क्षेत्र के लिए सूक्ष्मजीव-आधारित उत्पाद।', 'પાક પોષણ અને મૂળ વિસ્તાર માટે સૂક્ષ્મજીવ આધારિત ઉત્પાદનો.'], [
       item('micoraza', 'Micoraza'),
       item('micoraza-granules', 'Micoraza Granules', '16 kg', { 'Pack size': '16 kg' }),
     ]),
@@ -219,6 +219,7 @@ const allCategories = [
     ]),
 ];
 
+export const fertilizerCategories = allCategories.slice(0, 8);
 export const categories = allCategories.slice(8);
 
 export const productImages = {
