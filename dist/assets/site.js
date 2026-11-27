@@ -65,7 +65,7 @@ if (carousel) {
   const slides = [...carousel.querySelectorAll('[data-slide]')];
   const dots = [...carousel.querySelectorAll('[data-slide-to]')];
   const videos = slides.map((slide) => slide.querySelector('[data-hero-video]'));
-  const motionButtons = [...carousel.querySelectorAll('[data-video-toggle]')];
+  const motionButton = carousel.querySelector('[data-video-toggle]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let playbackChoice;
@@ -111,11 +111,9 @@ if (carousel) {
     const next = (index + slides.length) % slides.length;
     if (next === current) return;
     videos[current]?.pause();
-    slides[current].hidden = true;
-    slides[current].classList.remove('is-entering');
+    slides[current].classList.remove('is-current');
     dots[current].setAttribute('aria-pressed', 'false');
-    slides[next].classList.add('is-entering');
-    slides[next].hidden = false;
+    slides[next].classList.add('is-current');
     dots[next].setAttribute('aria-pressed', 'true');
     current = next;
     syncVideo();
@@ -124,21 +122,21 @@ if (carousel) {
   function stopRotation() {
     window.clearInterval(rotation);
     rotation = undefined;
+    carousel.classList.remove('is-rotating');
   }
 
   function startRotation() {
     stopRotation();
     if (!allowsMotion() || !inView || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
-    rotation = window.setInterval(() => showSlide(current + 1), 9000);
+    carousel.classList.add('is-rotating');
+    rotation = window.setInterval(() => showSlide(current + 1), 12000);
   }
 
   function syncMotion() {
     const enabled = allowsMotion();
-    for (const button of motionButtons) {
-      button.querySelector('[data-video-play]').hidden = enabled;
-      button.querySelector('[data-video-pause]').hidden = !enabled;
-      button.hidden = false;
-    }
+    motionButton.querySelector('[data-video-play]').hidden = enabled;
+    motionButton.querySelector('[data-video-pause]').hidden = !enabled;
+    motionButton.hidden = false;
     syncVideo();
     startRotation();
   }
@@ -152,14 +150,15 @@ if (carousel) {
       return;
     }
     if (button.hasAttribute('data-slide-to')) showSlide(Number(button.dataset.slideTo));
-    if (button.hasAttribute('data-slide-change')) showSlide(current + Number(button.dataset.slideChange));
     startRotation();
   });
 
   carousel.addEventListener('keydown', (event) => {
+    if (!event.target.closest('[data-slide-to]')) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     showSlide(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    dots[current].focus();
     startRotation();
   });
 

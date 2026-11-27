@@ -11,31 +11,11 @@
   <link rel="icon" href="./assets/landwirt-logo.png" type="image/png" sizes="192x192">
   <script src="./assets/theme.js"></script>
   <link rel="stylesheet" href="./assets/styles.css">
-  <link rel="preload" as="image" href="./assets/hero-fields.jpg">
+  <link rel="preload" as="image" href="./assets/hero-crops.jpg">
   <script src="./assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main"><span data-hi="सामग्री पर जाएँ" data-gu="સામગ્રી પર જાઓ">Skip to content</span></a>
-  <div class="utility">
-    <div class="wrap utility-inner">
-      <a href="mailto:landwritcropscience@gmail.com"><span class="icon" aria-hidden="true">mail</span><span>landwritcropscience@gmail.com</span></a>
-      <div class="utility-end">
-        <span class="location"><span class="icon" aria-hidden="true">location_on</span><span data-hi="पडधरी, गुजरात, भारत" data-gu="પડધરી, ગુજરાત, ભારત">Paddhari, Gujarat, India</span></span>
-        <label class="language"><span class="icon" aria-hidden="true">globe</span>
-          <span class="sr-only"><span data-hi="भाषा" data-gu="ભાષા">Language</span></span>
-          <select id="language">
-            <option value="en" lang="en">English</option>
-            <option value="hi" lang="hi">हिन्दी</option>
-            <option value="gu" lang="gu">ગુજરાતી</option>
-          </select>
-        </label>
-        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" data-aria-hi="डार्क मोड" data-aria-gu="ડાર્ક મોડ" hidden>
-          <span class="theme-moon" aria-hidden="true">&#9790;</span>
-          <span class="theme-sun" aria-hidden="true">&#9728;&#65038;</span>
-        </button>
-      </div>
-    </div>
-  </div>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./index.html" aria-label="Landwirt Crop Science">
@@ -59,72 +39,55 @@
         <a href="./contact.html"><span data-hi="संपर्क" data-gu="સંપર્ક">Contact</span></a>
         <a href="./contact.html" class="button primary mobile-enquiry"><span data-hi="पूछताछ करें" data-gu="પૂછપરછ કરો">Make an enquiry</span></a>
       </nav>
-      <a href="./contact.html" class="button primary header-enquiry"><span data-hi="पूछताछ करें" data-gu="પૂછપરછ કરો">Make an enquiry</span></a>
+      <div class="header-actions">
+        <label class="language"><span class="icon" aria-hidden="true">globe</span>
+          <span class="sr-only"><span data-hi="भाषा" data-gu="ભાષા">Language</span></span>
+          <select id="language">
+            <option value="en" lang="en">English</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+            <option value="gu" lang="gu">ગુજરાતી</option>
+          </select>
+        </label>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" data-aria-hi="डार्क मोड" data-aria-gu="ડાર્ક મોડ" hidden>
+          <span class="theme-moon" aria-hidden="true">&#9790;</span>
+          <span class="theme-sun" aria-hidden="true">&#9728;&#65038;</span>
+        </button>
+        <a href="./contact.html" class="button primary header-enquiry"><span data-hi="पूछताछ करें" data-gu="પૂછપરછ કરો">Make an enquiry</span></a>
+      </div>
     </div>
   </header>
-  <main id="main" tabindex="-1"><section class="hero" data-carousel aria-label="Highlights" data-aria-hi="मुख्य जानकारी" data-aria-gu="મુખ્ય માહિતી" aria-roledescription="carousel">
-    <article class="hero-slide hero-slide-0" data-slide>
-        <div class="hero-content">
-          <p class="kicker"><span data-hi="उर्वरक और फसल पोषण" data-gu="ખાતર અને પાક પોષણ">Fertilizers &amp; crop nutrition</span></p>
-          <h1><span data-hi="बेहतर पोषण।" data-gu="વધુ સારું પોષણ.">Better nutrition.</span> <em><span data-hi="बेहतर उपज।" data-gu="વધુ સારી ઉપજ.">Stronger harvests.</span></em></h1>
-          <p class="hero-copy"><span data-hi="मिट्टी में देने वाले उर्वरकों से लेकर जल में घुलनशील मिश्रणों तक, फसल की हर अवस्था के लिए उत्पाद देखें।" data-gu="જમીનમાં આપવાના ખાતરથી લઈને પાણીમાં દ્રાવ્ય મિશ્રણો સુધી, પાક વૃદ્ધિના દરેક તબક્કા માટે ખાતરો જુઓ.">From soil application to water-soluble blends, explore fertilizers for every stage of crop growth.</span></p>
-          <div class="hero-links">
-            <a href="./products.html" class="button lime"><span data-hi="उत्पाद देखें" data-gu="ઉત્પાદનો જુઓ">Explore products</span></a>
-            <a href="./contact.html" class="button ghost"><span data-hi="संपर्क" data-gu="સંપર્ક">Contact</span></a>
-          </div>
+  <main id="main" tabindex="-1"><section class="hero" data-carousel aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <div class="hero-scene is-current" data-slide>
+        <img class="hero-image" src="assets/hero-crops.jpg" alt="" fetchpriority="high">
+        <video class="hero-video" data-hero-video="assets/hero-crops.mp4" data-hero-webm="assets/hero-crops.webm" muted loop playsinline preload="none"></video>
+      </div><div class="hero-scene" data-slide>
+        <img class="hero-image" src="assets/hero-fields.jpg" alt="">
+        <video class="hero-video" data-hero-video="assets/hero-fields.mp4" data-hero-webm="assets/hero-fields.webm" muted loop playsinline preload="none"></video>
+      </div>
+    </div>
+    <div class="wrap hero-shell">
+      <div class="hero-content">
+        <p class="kicker"><span data-hi="फसल सुरक्षा और पोषण" data-gu="પાક સંરક્ષણ અને પોષણ">Crop protection &amp; nutrition</span></p>
+        <h1 id="hero-title"><span data-hi="फसल विज्ञान," data-gu="પાક વિજ્ઞાન,">Crop science,</span> <em><span data-hi="जिसकी जड़ें खेतों में हैं।" data-gu="જેનાં મૂળ ખેતરમાં છે.">rooted in the field.</span></em></h1>
+        <p class="hero-copy"><span data-hi="फसल सुरक्षा और पोषण के उत्पाद देखें, या अपनी फसल के बारे में हमारी पडधरी टीम से पूछें।" data-gu="પાક સંરક્ષણ અને પોષણનાં ઉત્પાદનો જુઓ અથવા તમારા પાક વિશે અમારી પડધરી ટીમને પૂછો.">Browse crop protection and nutrition products, or ask our Paddhari team about your crop.</span></p>
+        <div class="hero-links">
+          <a href="./products.html" class="button lime"><span data-hi="उत्पाद देखें" data-gu="ઉત્પાદનો જુઓ">Explore products</span></a>
+          <a href="./contact.html" class="button ghost"><span data-hi="पूछें" data-gu="પૂછપરછ કરો">Enquire</span></a>
         </div>
-        <div class="hero-media">
-          <img class="hero-image" src="assets/hero-fields.jpg" alt="" fetchpriority="high">
-          <video class="hero-video" data-hero-video="assets/hero-fields.mp4" data-hero-webm="assets/hero-fields.webm" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <button class="hero-video-toggle" type="button" data-video-toggle hidden>
-            <span data-video-play><span aria-hidden="true">▶</span> <span data-hi="बैनर चलाएँ" data-gu="બેનર ચલાવો">Play banner</span></span>
-            <span data-video-pause hidden><span aria-hidden="true">Ⅱ</span> <span data-hi="बैनर रोकें" data-gu="બેનર રોકો">Pause banner</span></span>
-          </button>
-        </div>
-      </article><article class="hero-slide hero-slide-1" data-slide hidden>
-        <div class="hero-content">
-          <p class="kicker"><span data-hi="मिट्टी और जड़ का पोषण" data-gu="જમીન અને મૂળનું પોષણ">Soil &amp; root nutrition</span></p>
-          <h2><span data-hi="स्वस्थ मिट्टी।" data-gu="સ્વસ્થ જમીન.">Healthy soil.</span> <em><span data-hi="मजबूत जड़ें।" data-gu="મજબૂત મૂળ.">Strong roots.</span></em></h2>
-          <p class="hero-copy"><span data-hi="अपनी फसल पोषण योजना के लिए मृदा अनुप्रयोग उत्पाद, सूक्ष्म पोषक तत्व और जैव उर्वरक देखें।" data-gu="તમારી પાક પોષણ યોજના માટે જમીનમાં આપવાના ખાતર, સૂક્ષ્મ પોષક તત્ત્વો અને જૈવિક ખાતર જુઓ.">Find soil application products, micronutrients and biofertilizers for your crop nutrition plan.</span></p>
-          <div class="hero-links">
-            <a href="./products.html" class="button lime"><span data-hi="उत्पाद देखें" data-gu="ઉત્પાદનો જુઓ">Explore products</span></a>
-            <a href="./contact.html" class="button ghost"><span data-hi="संपर्क" data-gu="સંપર્ક">Contact</span></a>
-          </div>
-        </div>
-        <div class="hero-media">
-          <img class="hero-image" src="assets/seedling.jpg" alt="" loading="lazy">
-          <button class="hero-video-toggle" type="button" data-video-toggle hidden>
-            <span data-video-play><span aria-hidden="true">▶</span> <span data-hi="बैनर चलाएँ" data-gu="બેનર ચલાવો">Play banner</span></span>
-            <span data-video-pause hidden><span aria-hidden="true">Ⅱ</span> <span data-hi="बैनर रोकें" data-gu="બેનર રોકો">Pause banner</span></span>
-          </button>
-        </div>
-      </article><article class="hero-slide hero-slide-2" data-slide hidden>
-        <div class="hero-content">
-          <p class="kicker"><span data-hi="उत्पाद चयन" data-gu="ઉત્પાદનની પસંદગી">Product selection</span></p>
-          <h2><span data-hi="सही उर्वरक" data-gu="યોગ્ય ખાતર">Find the right</span> <em><span data-hi="ग्रेड खोजें।" data-gu="ગ્રેડ શોધો.">fertilizer grade.</span></em></h2>
-          <p class="hero-copy"><span data-hi="उत्पाद सूची देखें या किसी ग्रेड, पैक आकार या फसल के बारे में पूछें।" data-gu="ઉત્પાદન સૂચિ જુઓ અથવા કોઈ ચોક્કસ ગ્રેડ, પેક સાઇઝ કે પાક વિશે પૂછો.">Browse the product catalog or send us an enquiry about a particular grade, pack size or crop.</span></p>
-          <div class="hero-links">
-            <a href="./products.html" class="button lime"><span data-hi="उत्पाद देखें" data-gu="ઉત્પાદનો જુઓ">Explore products</span></a>
-            <a href="./contact.html" class="button ghost"><span data-hi="संपर्क" data-gu="સંપર્ક">Contact</span></a>
-          </div>
-        </div>
-        <div class="hero-media">
-          <img class="hero-image" src="assets/hero-crops.jpg" alt="" loading="lazy">
-          <video class="hero-video" data-hero-video="assets/hero-crops.mp4" data-hero-webm="assets/hero-crops.webm" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <button class="hero-video-toggle" type="button" data-video-toggle hidden>
-            <span data-video-play><span aria-hidden="true">▶</span> <span data-hi="बैनर चलाएँ" data-gu="બેનર ચલાવો">Play banner</span></span>
-            <span data-video-pause hidden><span aria-hidden="true">Ⅱ</span> <span data-hi="बैनर रोकें" data-gu="બેનર રોકો">Pause banner</span></span>
-          </button>
-        </div>
-      </article>
-    <div class="wrap hero-controls">
-      <div class="hero-dots"><button class="hero-dot" type="button" data-slide-to="0" aria-label="Fertilizers &amp; crop nutrition" data-aria-hi="उर्वरक और फसल पोषण" data-aria-gu="ખાતર અને પાક પોષણ" aria-pressed="true"><span class="hero-dot-label"><span data-hi="उर्वरक और फसल पोषण" data-gu="ખાતર અને પાક પોષણ">Fertilizers &amp; crop nutrition</span></span></button><button class="hero-dot" type="button" data-slide-to="1" aria-label="Soil &amp; root nutrition" data-aria-hi="मिट्टी और जड़ का पोषण" data-aria-gu="જમીન અને મૂળનું પોષણ" aria-pressed="false"><span class="hero-dot-label"><span data-hi="मिट्टी और जड़ का पोषण" data-gu="જમીન અને મૂળનું પોષણ">Soil &amp; root nutrition</span></span></button><button class="hero-dot" type="button" data-slide-to="2" aria-label="Product selection" data-aria-hi="उत्पाद चयन" data-aria-gu="ઉત્પાદનની પસંદગી" aria-pressed="false"><span class="hero-dot-label"><span data-hi="उत्पाद चयन" data-gu="ઉત્પાદનની પસંદગી">Product selection</span></span></button></div>
-      <div class="hero-directions">
-        <button type="button" data-slide-change="-1" aria-label="Previous slide" data-aria-hi="पिछली स्लाइड" data-aria-gu="પાછલી સ્લાઇડ"><span class="icon" aria-hidden="true">chevron_left</span></button>
-        <button type="button" data-slide-change="1" aria-label="Next slide" data-aria-hi="अगली स्लाइड" data-aria-gu="આગલી સ્લાઇડ"><span class="icon" aria-hidden="true">chevron_right</span></button>
+      </div>
+      <div class="hero-controls">
+        <div class="hero-dots" role="group" aria-label="Banner scenes" data-aria-hi="बैनर के दृश्य" data-aria-gu="બેનરનાં દૃશ્યો"><button class="hero-dot" type="button" data-slide-to="0" aria-pressed="true"><span data-hi="मक्का" data-gu="મકાઈ">Maize</span><span class="hero-track" aria-hidden="true"></span></button><button class="hero-dot" type="button" data-slide-to="1" aria-pressed="false"><span data-hi="खेत" data-gu="ખેતરો">Farmland</span><span class="hero-track" aria-hidden="true"></span></button></div>
+        <button class="hero-video-toggle" type="button" data-video-toggle hidden>
+          <span data-video-play><span aria-hidden="true">▶</span> <span data-hi="बैनर चलाएँ" data-gu="બેનર ચલાવો">Play banner</span></span>
+          <span data-video-pause hidden><span aria-hidden="true">Ⅱ</span> <span data-hi="बैनर रोकें" data-gu="બેનર રોકો">Pause banner</span></span>
+        </button>
       </div>
     </div>
   </section>
+      <nav class="quick-nav" aria-label="Find products and crops" data-aria-hi="उत्पाद और फसलें खोजें" data-aria-gu="ઉત્પાદનો અને પાક શોધો">
+    <div class="wrap quick-nav-grid"><a href="./categories/bio-insecticides.html"><span class="quick-nav-icon"><span class="icon" aria-hidden="true">pest_control</span></span><span data-hi="जैव कीटनाशक" data-gu="જૈવિક જંતુનાશકો">Bio Insecticides</span></a><a href="./categories/fungicides.html"><span class="quick-nav-icon"><span class="icon" aria-hidden="true">coronavirus</span></span><span data-hi="कवकनाशी" data-gu="ફૂગનાશકો">Fungicides</span></a><a href="./categories/plant-growth-inputs.html"><span class="quick-nav-icon"><span class="icon" aria-hidden="true">trending_up</span></span><span data-hi="पौध वृद्धि उत्पाद" data-gu="છોડ વૃદ્ધિ ઉત્પાદનો">Plant Growth Inputs</span></a><a href="#crop-selector"><span class="quick-nav-icon"><span class="icon" aria-hidden="true">agriculture</span></span><span data-hi="फसल के अनुसार देखें" data-gu="પાક મુજબ જુઓ">Browse by crop</span></a></div>
+  </nav>
       <section class="section feature-section" aria-labelledby="feature-title">
     <div class="wrap">
       <div class="section-heading feature-heading">
@@ -133,7 +96,16 @@
       </div>
       <div class="feature-layout">
         <div class="feature-stage" aria-hidden="true">
-          <img class="feature-stage-image is-current" data-feature-photo="0" src="assets/irrigation.jpg" alt="" loading="lazy" decoding="async"><img class="feature-stage-image" data-feature-photo="1" src="assets/maize.jpg" alt="" loading="lazy" decoding="async"><img class="feature-stage-image" data-feature-photo="2" src="assets/seedling.jpg" alt="" loading="lazy" decoding="async">
+          <figure class="feature-stage-view is-current" data-feature-photo="0">
+            <img class="feature-stage-image" src="assets/irrigation.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><span data-hi="सिंचित फसल की कतारें" data-gu="સિંચાઈવાળી પાકની હરોળો">Irrigated crop rows</span></figcaption>
+          </figure><figure class="feature-stage-view" data-feature-photo="1">
+            <img class="feature-stage-image" src="assets/maize.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><span data-hi="मक्के का खेत" data-gu="મકાઈનું ખેતર">Maize field</span></figcaption>
+          </figure><figure class="feature-stage-view" data-feature-photo="2">
+            <img class="feature-stage-image" src="assets/seedling.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><span data-hi="नए पौधे की जाँच" data-gu="નવા છોડની તપાસ">Inspecting a young crop plant</span></figcaption>
+          </figure>
         </div>
         <div class="feature-list">
           <article class="feature-card is-current" data-feature-step="0" data-reveal>
