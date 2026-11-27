@@ -139,6 +139,14 @@ const bannerScenes = [
     media: 'assets/hero-fields',
     label: ['Farmland', 'खेत', 'ખેતરો'],
   },
+  {
+    media: 'assets/hero-wheat',
+    label: ['Wheat', 'गेहूँ', 'ઘઉં'],
+  },
+  {
+    media: 'assets/hero-irrigation',
+    label: ['Irrigation', 'सिंचाई', 'સિંચાઈ'],
+  },
 ];
 
 function carousel() {
@@ -146,7 +154,7 @@ function carousel() {
   return `<section class="hero" data-carousel aria-labelledby="hero-title">
     <div class="hero-media" aria-hidden="true">
       ${bannerScenes.map(({ media }, index) => `<div class="hero-scene${index === 0 ? ' is-current' : ''}" data-slide>
-        <img class="hero-image" src="${media}.jpg" alt=""${index === 0 ? ' fetchpriority="high"' : ''}>
+        <img class="hero-image" src="${media}.jpg" alt="" fetchpriority="${index === 0 ? 'high' : 'low'}">
         <video class="hero-video" data-hero-video="${media}.mp4" data-hero-webm="${media}.webm" muted loop playsinline preload="none"></video>
       </div>`).join('')}
     </div>
