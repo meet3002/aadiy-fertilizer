@@ -1,5 +1,6 @@
-import { brandName, businessAddress, categories, categoryUrl, contactUrl, crops, email, fertilizerCategories, productImages, productUrl, whatsappNumber } from './catalog.mjs';
+import { brandName, businessAddress, categories, categoryUrl, contactUrl, crops, cropUrl, email, fertilizerCategories, productImages, productUrl, whatsappNumber } from './catalog.mjs';
 import { aboutContent } from './about.mjs';
+import { cropGuides, cropProductNotes, formulationReferences } from './crop-guides.mjs';
 
 const home = ['Home', 'होम', 'હોમ'];
 const about = ['About Us', 'हमारे बारे में', 'અમારા વિશે'];
@@ -249,7 +250,7 @@ function cropArtwork(base, id) {
 }
 
 function cropLinks(base) {
-  return `<div class="crop-grid">${crops.map(([id, ...name]) => `<a href="${base}services-details.html#${id}" class="crop-link">${cropArtwork(base, id)}${translated(name)}</a>`).join('')}</div>`;
+  return `<div class="crop-grid">${crops.map(([id, ...name]) => `<a href="${base}${cropUrl(id)}" class="crop-link">${cropArtwork(base, id)}${translated(name)}</a>`).join('')}</div>`;
 }
 
 const features = [
@@ -265,9 +266,9 @@ const features = [
     image: 'assets/cotton-field.jpg', icon: 'agriculture', href: './services-details.html', action: ['Browse crops', 'फसलें देखें', 'પાકો જુઓ'],
     caption: ['Cotton bolls in the field', 'खेत में कपास के पौधे', 'ખેતરમાં કપાસનાં જીંડવાં'],
     title: ['Enquire by crop', 'फसल के अनुसार पूछताछ करें', 'પાક મુજબ પૂછપરછ કરો'],
-    copy: ['Pick the crop you grow to include it in your enquiry and give the Landwirt team a starting point.',
-      'अपनी फसल चुनें ताकि उसका नाम पूछताछ में जुड़ जाए और लैंडविर्ट टीम आपकी मदद कर सके।',
-      'તમે ઉગાડો છો તે પાક પસંદ કરો જેથી તેનું નામ પૂછપરછમાં ઉમેરાય અને લેન્ડવિર્ટ ટીમ મદદ કરી શકે.'],
+    copy: ['Pick your crop to read its guide and see Landwirt products to discuss with our team.',
+      'अपनी फसल चुनकर उसकी जानकारी और लैंडविर्ट के उत्पाद विकल्प देखें।',
+      'તમારો પાક પસંદ કરીને તેની માહિતી અને લેન્ડવિર્ટના ઉત્પાદન વિકલ્પો જુઓ.'],
   },
   {
     image: 'assets/crop-enquiry.jpg', icon: 'forum', href: './contact.html', action: enquiry,
@@ -384,8 +385,9 @@ function productArt(base, family, product, detail = false) {
   </${detail ? 'div' : 'span'}>`;
 }
 
-function productCard(base, family, product, search = false) {
-  return `<a class="product-card theme-${family.theme}" href="${base + productUrl(family, product)}"${search ? ` data-search-item="${escape([product.name, product.grade, ...family.name].join(' '))}" data-family="${family.id}" hidden` : ''}>
+function productCard(base, family, product, search = false, crop = '') {
+  const href = base + productUrl(family, product) + (crop ? `?crop=${encodeURIComponent(crop)}` : '');
+  return `<a class="product-card theme-${family.theme}" href="${escape(href)}"${search ? ` data-search-item="${escape([product.name, product.grade, ...family.name].join(' '))}" data-family="${family.id}" hidden` : ''}>
     ${productArt(base, family, product)}
     <span class="product-card-copy"><span class="product-family">${translated(family.name)}</span><strong>${escape(product.name)}</strong></span>
   </a>`;
@@ -458,7 +460,7 @@ export function productPage(family, product) {
           <h2>${translated(['Product information', 'उत्पाद की जानकारी', 'ઉત્પાદનની માહિતી'])}</h2>
           ${specs.length ? `<dl class="specs">${specs.map(([nutrient, value]) => `<div><dt>${escape(nutrient)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>` : ''}
           <p>${translated(['Contact us for the current product label, application guidance, pack sizes and availability.', 'वर्तमान उत्पाद लेबल, उपयोग की जानकारी, पैक आकार और उपलब्धता के लिए हमें संपर्क करें।', 'હાલનું ઉત્પાદન લેબલ, વપરાશ માર્ગદર્શન, પેક સાઇઝ અને ઉપલબ્ધતા માટે અમારો સંપર્ક કરો.'])}</p>
-          ${link(base + contactUrl(product.name), ['Enquire about this product', 'इस उत्पाद के बारे में पूछें', 'આ ઉત્પાદન વિશે પૂછો'], 'button primary')}
+          <a class="button primary" href="${escape(base + contactUrl(product.name))}" data-product-enquiry>${translated(['Enquire about this product', 'इस उत्पाद के बारे में पूछें', 'આ ઉત્પાદન વિશે પૂછો'])}</a>
         </div>
       </div></section>
       ${related.length ? `<section class="section related"><div class="wrap"><h2 class="catalog-subtitle">${translated(['Related products', 'संबंधित उत्पाद', 'સંબંધિત ઉત્પાદનો'])}</h2>
@@ -513,12 +515,54 @@ export function servicesPage() {
     body: `${pageIntro('./', services, ['Ask us about product selection, specifications and availability for the crop you grow.', 'अपनी फसल के लिए उत्पाद चयन, विनिर्देश और उपलब्धता के बारे में पूछें।', 'તમારા પાક માટે ઉત્પાદનની પસંદગી, વિગતો અને ઉપલબ્ધતા વિશે પૂછો.'])}
       <section class="section"><div class="wrap">
         <div class="section-heading"><div><h2>${translated(['Enquire by crop', 'फसल के अनुसार पूछताछ करें', 'પાક મુજબ પૂછપરછ કરો'])}</h2></div>
-        <p>${translated(['Choose a crop to include it in your enquiry.', 'पूछताछ में शामिल करने के लिए फसल चुनें।', 'પૂછપરછમાં સામેલ કરવા માટે પાક પસંદ કરો.'])}</p></div>
-        <div class="service-grid">${crops.map(([id, ...name]) => `<article class="service-card" id="${id}">
+        <p>${translated(['Choose a crop to see its guide and product options.', 'फसल की जानकारी और उत्पाद विकल्प देखने के लिए फसल चुनें।', 'પાકની માહિતી અને ઉત્પાદન વિકલ્પો જોવા પાક પસંદ કરો.'])}</p></div>
+        <div class="service-grid">${crops.map(([id, ...name]) => `<a class="service-card" id="${id}" href="./${cropUrl(id)}">
           ${cropArtwork('./', id)}<h3>${translated(name)}</h3>
-          ${link('./' + contactUrl(null, name[0]), enquiry, 'button outline')}
-        </article>`).join('')}</div>
+        </a>`).join('')}</div>
       </div></section>${cta('./')}`,
+  });
+}
+
+const cropCatalog = new Map(categories.flatMap((family) => family.products.map((product) => [product.id, { family, product }])));
+
+export function cropPage([id, ...name]) {
+  const base = '../';
+  const guide = cropGuides[id];
+  const askAboutProduct = ['Enquire about this product', 'इस उत्पाद के बारे में पूछें', 'આ ઉત્પાદન વિશે પૂછો'];
+  return layout({
+    title: `${name[0]} Crop Guide`,
+    description: guide.overview[0],
+    active: 'services',
+    base,
+    body: `${pageIntro(base, name, null, [['services-details.html', services]])}
+      <section class="section crop-guide"><div class="wrap">
+        <div class="crop-guide-overview">
+          ${cropArtwork(base, id)}
+          <div>
+            <h2>${translated(['Crop overview', 'फसल की जानकारी', 'પાકની માહિતી'])}</h2>
+            <p>${translated(guide.overview)}</p>
+          </div>
+          ${link(base + contactUrl(null, name[0]) + '#enquiry-form', ['Make a crop enquiry', 'फसल के बारे में पूछें', 'પાક વિશે પૂછો'], 'button primary')}
+        </div>
+        <div class="section-heading crop-guide-heading">
+          <h2>${translated(['Landwirt products to discuss', 'चर्चा के लिए लैंडविर्ट उत्पाद', 'ચર્ચા માટે લેન્ડવિર્ટ ઉત્પાદનો'])}</h2>
+          <p>${translated(['Confirm suitability for your crop and its current stage with the Landwirt team. Follow the current product label.', 'अपनी फसल और उसकी वर्तमान अवस्था के लिए उपयुक्तता लैंडविर्ट टीम से पक्की करें। वर्तमान उत्पाद लेबल का पालन करें।', 'પાક અને તેના હાલના તબક્કા માટે યોગ્યતા લેન્ડવિર્ટ ટીમ પાસે ખાતરી કરો. હાલના ઉત્પાદન લેબલનું પાલન કરો.'])}</p>
+        </div>
+        <div class="crop-guide-products">
+          ${guide.products.map((productId) => {
+            const { family, product } = cropCatalog.get(productId);
+            const reference = formulationReferences[productId];
+            return `<article class="crop-guide-product">
+              ${productCard(base, family, product, false, name[0])}
+              <div class="crop-guide-product-info">
+                <p>${translated(cropProductNotes[productId])}</p>
+                ${reference ? link(reference, ['Formulation reference', 'फॉर्मूलेशन संदर्भ', 'ફોર્મ્યુલેશન સંદર્ભ'], 'crop-guide-reference') : ''}
+                ${link(base + contactUrl(product.name, name[0]) + '#enquiry-form', askAboutProduct, 'button outline')}
+              </div>
+            </article>`;
+          }).join('')}
+        </div>
+      </div></section>`,
   });
 }
 

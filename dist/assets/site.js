@@ -316,6 +316,17 @@ if (inventory) {
   window.addEventListener('pageshow', search);
 }
 
+const productEnquiry = document.querySelector('[data-product-enquiry]');
+if (productEnquiry) {
+  const crop = new URLSearchParams(window.location.search).get('crop')?.trim().slice(0, 100);
+  if (crop) {
+    const contact = new URL(productEnquiry.href);
+    contact.searchParams.set('crop', crop);
+    contact.hash = 'enquiry-form';
+    productEnquiry.href = contact.href;
+  }
+}
+
 const form = document.querySelector('#enquiry-form');
 if (form) {
   const message = form.elements.message;

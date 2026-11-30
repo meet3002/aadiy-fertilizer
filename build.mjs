@@ -1,12 +1,13 @@
 import { mkdir, readdir, rm, unlink, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brandName, categories, categoryUrl, productUrl } from './src/catalog.mjs';
-import { aboutPage, catalogPage, categoryPage, contactPage, escape, homePage, productPage, servicesPage } from './src/pages.mjs';
+import { brandName, categories, categoryUrl, crops, cropUrl, productUrl } from './src/catalog.mjs';
+import { aboutPage, catalogPage, categoryPage, contactPage, cropPage, escape, homePage, productPage, servicesPage } from './src/pages.mjs';
 
 const dist = fileURLToPath(new URL('./dist/', import.meta.url));
 await rm(resolve(dist, 'categories'), { recursive: true, force: true });
 await rm(resolve(dist, 'products'), { recursive: true, force: true });
+await rm(resolve(dist, 'crops'), { recursive: true, force: true });
 for (const entry of await readdir(dist, { withFileTypes: true })) {
   if (entry.isFile() && entry.name.endsWith('.html')) await unlink(resolve(dist, entry.name));
 }
@@ -42,6 +43,7 @@ for (const family of categories) {
     pages.set(productUrl(family, product), productPage(family, product));
   }
 }
+for (const crop of crops) pages.set(cropUrl(crop[0]), cropPage(crop));
 pages.set('Our Product.html', alias('products.html'));
 pages.set('contact-us.html', alias('contact.html'));
 

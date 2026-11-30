@@ -292,6 +292,7 @@ export const crops = [
 
 export const categoryUrl = ({ id }) => `categories/${id}.html`;
 export const productUrl = (family, product) => `products/${family.id}/${product.id}.html`;
+export const cropUrl = (id) => `crops/${id}.html`;
 
 export function contactUrl(product, crop) {
   const params = new URLSearchParams();

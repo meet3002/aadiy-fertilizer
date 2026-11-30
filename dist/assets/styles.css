@@ -575,7 +575,39 @@ main:focus { outline: none; }
 .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .service-card { scroll-margin-top: 1rem; border-radius: 1.15rem; background: linear-gradient(145deg, var(--surface) 15%, var(--tinted-surface)); }
 .service-card:target { border-color: var(--accent-ink); box-shadow: 0 0 0 2px var(--accent-ink); }
-.service-card .button { margin-top: .95rem; }
+.service-card:hover { border-color: var(--control-line); background: var(--hover-surface); }
+.crop-guide { padding-top: clamp(1.6rem, 4vw, 3.5rem); }
+.crop-guide-overview {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-bottom: clamp(2.75rem, 5vw, 4.25rem);
+  padding: clamp(1.15rem, 3vw, 2.1rem);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--tinted-surface);
+}
+.crop-guide-overview h2, .crop-guide-heading h2 { font-size: clamp(1.75rem, 3.4vw, 2.65rem); }
+.crop-guide-overview p { max-width: 62ch; margin-top: .55rem; color: var(--muted); }
+.crop-guide-heading > p { max-width: 25rem; }
+.crop-guide-products { display: grid; grid-template-columns: repeat(2, minmax(0, 24rem)); gap: 1rem; }
+.crop-guide-product { display: flex; flex-direction: column; min-width: 0; padding: .65rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--surface); }
+.crop-guide-product-info { display: grid; align-content: start; gap: .8rem; padding: 1rem .45rem .45rem; }
+.crop-guide-product-info p { color: var(--muted); }
+.crop-guide-reference { justify-self: start; color: var(--accent-ink); font-size: .9rem; font-weight: 700; }
+.crop-guide-reference:hover { color: var(--ink); }
+@media (max-width: 740px) {
+  .crop-guide-overview { grid-template-columns: auto minmax(0, 1fr); }
+  .crop-guide-overview > div { display: contents; }
+  .crop-guide-overview p, .crop-guide-overview .button { grid-column: 1 / -1; }
+  .crop-guide-overview p { margin-top: 0; }
+  .crop-guide-overview .crop-illustration { width: 4rem; }
+  .crop-guide-heading { display: grid; }
+}
+@media (max-width: 500px) {
+  .crop-guide-products { grid-template-columns: minmax(0, 1fr); }
+}
 
 .contact-grid { align-items: start; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
 .contact-grid > div, .contact-info { padding: clamp(1.2rem, 3vw, 2.5rem); border: 1px solid var(--line); border-radius: 1.25rem; }
