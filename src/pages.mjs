@@ -385,8 +385,8 @@ function productArt(base, family, product, detail = false) {
   </${detail ? 'div' : 'span'}>`;
 }
 
-function productCard(base, family, product, search = false, crop = '') {
-  const href = base + productUrl(family, product) + (crop ? `?crop=${encodeURIComponent(crop)}` : '');
+function productCard(base, family, product, search = false) {
+  const href = base + productUrl(family, product);
   return `<a class="product-card theme-${family.theme}" href="${escape(href)}"${search ? ` data-search-item="${escape([product.name, product.grade, ...family.name].join(' '))}" data-family="${family.id}" hidden` : ''}>
     ${productArt(base, family, product)}
     <span class="product-card-copy"><span class="product-family">${translated(family.name)}</span><strong>${escape(product.name)}</strong></span>
@@ -534,30 +534,43 @@ export function cropPage([id, ...name]) {
     description: guide.overview[0],
     active: 'services',
     base,
-    body: `${pageIntro(base, name, null, [['services-details.html', services]])}
-      <section class="section crop-guide"><div class="wrap">
+    body: `<section class="crop-guide-intro" aria-labelledby="crop-guide-title">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          ${link(base + 'index.html', home)}
+          <span aria-hidden="true">/</span>${link(base + 'services-details.html', services)}
+          <span aria-hidden="true">/</span><span aria-current="page">${translated(name)}</span>
+        </nav>
         <div class="crop-guide-overview">
-          ${cropArtwork(base, id)}
-          <div>
-            <h2>${translated(['Crop overview', 'फसल की जानकारी', 'પાકની માહિતી'])}</h2>
-            <p>${translated(guide.overview)}</p>
+          <div class="crop-guide-intro-copy">
+            ${kicker(['Crop guide', 'फसल की जानकारी', 'પાકની માહિતી'])}
+            <h1 id="crop-guide-title">${translated(name)}</h1>
+            <p class="crop-guide-summary">${translated(guide.overview)}</p>
+            ${link(base + contactUrl(null, name[0]) + '#enquiry-form', ['Make a crop enquiry', 'फसल के बारे में पूछें', 'પાક વિશે પૂછો'], 'button primary')}
           </div>
-          ${link(base + contactUrl(null, name[0]) + '#enquiry-form', ['Make a crop enquiry', 'फसल के बारे में पूछें', 'પાક વિશે પૂછો'], 'button primary')}
+          <div class="crop-guide-artwork" aria-hidden="true">${cropArtwork(base, id)}</div>
         </div>
+      </div>
+    </section>
+    <section class="section crop-guide"><div class="wrap">
         <div class="section-heading crop-guide-heading">
-          <h2>${translated(['Landwirt products to discuss', 'चर्चा के लिए लैंडविर्ट उत्पाद', 'ચર્ચા માટે લેન્ડવિર્ટ ઉત્પાદનો'])}</h2>
-          <p>${translated(['Confirm suitability for your crop and its current stage with the Landwirt team. Follow the current product label.', 'अपनी फसल और उसकी वर्तमान अवस्था के लिए उपयुक्तता लैंडविर्ट टीम से पक्की करें। वर्तमान उत्पाद लेबल का पालन करें।', 'પાક અને તેના હાલના તબક્કા માટે યોગ્યતા લેન્ડવિર્ટ ટીમ પાસે ખાતરી કરો. હાલના ઉત્પાદન લેબલનું પાલન કરો.'])}</p>
+          <h2>${translated(['Landwirt product options', 'लैंडविर्ट के उत्पाद विकल्प', 'લેન્ડવિર્ટ ઉત્પાદન વિકલ્પો'])}</h2>
+          <p>${translated(['Ask Landwirt which option fits your crop stage and field conditions. Check the current product label before use.', 'अपनी फसल की अवस्था और खेत की स्थिति के लिए सही विकल्प लैंडविर्ट से पूछें। उपयोग से पहले वर्तमान उत्पाद लेबल देखें।', 'પાકની અવસ્થા અને ખેતરની સ્થિતિ માટે યોગ્ય વિકલ્પ લેન્ડવિર્ટને પૂછો. ઉપયોગ પહેલાં હાલનું ઉત્પાદન લેબલ જુઓ.'])}</p>
         </div>
         <div class="crop-guide-products">
           ${guide.products.map((productId) => {
             const { family, product } = cropCatalog.get(productId);
             const reference = formulationReferences[productId];
-            return `<article class="crop-guide-product">
-              ${productCard(base, family, product, false, name[0])}
+            const details = base + productUrl(family, product) + '?crop=' + encodeURIComponent(name[0]);
+            return `<article class="crop-guide-product theme-${family.theme}" data-reveal>
+              ${productArt(base, family, product)}
               <div class="crop-guide-product-info">
+                <span class="product-family">${translated(family.name)}</span>
+                <h3><a class="crop-guide-product-link" href="${escape(details)}">${escape(product.name)}</a></h3>
                 <p>${translated(cropProductNotes[productId])}</p>
-                ${reference ? link(reference, ['Formulation reference', 'फॉर्मूलेशन संदर्भ', 'ફોર્મ્યુલેશન સંદર્ભ'], 'crop-guide-reference') : ''}
-                ${link(base + contactUrl(product.name, name[0]) + '#enquiry-form', askAboutProduct, 'button outline')}
+                <div class="crop-guide-actions">
+                  ${link(base + contactUrl(product.name, name[0]) + '#enquiry-form', askAboutProduct, 'button primary')}${reference ? `\n                  ${link(reference, ['Formulation reference', 'फॉर्मूलेशन संदर्भ', 'ફોર્મ્યુલેશન સંદર્ભ'], 'crop-guide-reference')}` : ''}
+                </div>
               </div>
             </article>`;
           }).join('')}
